@@ -6,20 +6,24 @@ on:
     branches:
       - main
 
+permissions:
+  contents: read
+
 jobs:
   build:
+    name: Build Android APK
     runs-on: ubuntu-latest
 
     steps:
-      - name: Checkout
+      - name: Checkout Repository
         uses: actions/checkout@v4
 
-      - name: Setup Node
+      - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
           node-version: 22
 
-      - name: Setup Java
+      - name: Setup Java 21
         uses: actions/setup-java@v4
         with:
           distribution: temurin
@@ -27,13 +31,25 @@ jobs:
 
       - name: Setup Android SDK
         uses: android-actions/setup-android@v3
+        with:
+          packages: |
+            platform-tools
+            platforms;android-35
+            build-tools;35.0.0
+
+      - name: Check Project File
+        run: |
+          if [ ! -f index.html ]; then
+            echo "ERROR: index.html not found in repository root"
+            exit 1
+          fi
 
       - name: Install Capacitor
         run: |
           npm init -y
           npm install @capacitor/core @capacitor/cli @capacitor/android
 
-      - name: Create Capacitor Config
+      - name: Create Capacitor Configuration
         run: |
           cat > capacitor.config.json <<'EOF'
           {
@@ -43,11 +59,16 @@ jobs:
           }
           EOF
 
-      - name: Prepare App
+      - name: Prepare Web App
         run: |
-          mkdir www
+          mkdir -p www
           cp index.html www/index.html
-          npx cap add android
+
+      - name: Add Android Platform
+        run: npx cap add android
+
+      - name: Sync Android Project
+        run: npx cap sync android
 
       - name: Build APK
         run: |
@@ -60,3 +81,5 @@ jobs:
         with:
           name: HisabBondhu-APK
           path: android/app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error
+          retention-days: 30
