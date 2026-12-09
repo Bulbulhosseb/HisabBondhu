@@ -1,1 +1,219 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#101c35">
+<title>হিসাববন্ধু</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f2f5fa;color:#17233b;font-family:Arial,"Noto Sans Bengali",sans-serif}
+header{background:linear-gradient(135deg,#101c35,#263f70);color:white;padding:22px 18px 25px;border-radius:0 0 25px 25px}
+.top{display:flex;justify-content:space-between;align-items:center}
+.top h2{margin:0;font-size:22px}
+.top small{opacity:.8}
+.card{margin-top:22px;padding:20px;border-radius:17px;background:linear-gradient(120deg,#c8a85d,#f5df9e,#b88e3e);color:#263044;box-shadow:0 8px 22px #0003}
+.card small{font-weight:bold}
+.balance{font-size:30px;font-weight:bold;margin:10px 0}
+main{padding:17px}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:18px}
+.stat{background:white;padding:14px;border-radius:14px;box-shadow:0 3px 12px #00000008}
+.stat small{color:#68748a}
+.stat strong{display:block;font-size:19px;margin-top:7px}
+h3{font-size:17px;margin:20px 0 12px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.tile{background:white;border:0;border-radius:14px;padding:15px 5px;text-align:center;box-shadow:0 3px 12px #00000009;color:#26344e;font-size:13px}
+.tile span{display:block;font-size:25px;margin-bottom:8px}
+.panel{background:white;padding:16px;border-radius:15px;margin-top:15px}
+input,select{width:100%;padding:13px;border:1px solid #dce2ec;border-radius:10px;margin:6px 0;font-size:15px;background:white}
+button{cursor:pointer}
+.primary{width:100%;padding:14px;border:0;border-radius:10px;background:#2456a6;color:white;font-size:16px;margin-top:8px}
+.item{padding:12px 2px;border-bottom:1px solid #edf0f5;display:flex;justify-content:space-between;gap:8px;font-size:14px}
+.item:last-child{border:0}
+.red{color:#dc4646}.green{color:#15965c}
+.nav{position:sticky;bottom:0;background:white;display:flex;justify-content:space-around;padding:12px 2px;border-top:1px solid #e6eaf0}
+.nav button{border:0;background:none;color:#53617b;font-size:12px}
+.hidden{display:none}
+#marketList{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.product{padding:12px;background:#f3f6fb;border:0;border-radius:9px;text-align:left;color:#26344e}
+</style>
+</head>
+<body>
+<header>
+ <div class="top">
+  <div><h2>হিসাববন্ধু</h2><small>পরিবারের সব হিসাব একসাথে</small></div>
+  <div>💳</div>
+ </div>
+ <div class="card">
+  <small>AVAILABLE BALANCE</small>
+  <div class="balance" id="balance">৳ ০</div>
+  <div id="cardName">আমার হিসাব</div>
+ </div>
+</header>
 
+<main>
+<section id="home">
+ <div class="stats">
+  <div class="stat"><small>মোট আয়</small><strong class="green" id="income">৳ ০</strong></div>
+  <div class="stat"><small>মোট খরচ</small><strong class="red" id="expense">৳ ০</strong></div>
+  <div class="stat"><small>মোট লেনদেন</small><strong id="count">০</strong></div>
+  <div class="stat"><small>বাকি/ঋণ</small><strong id="debt">৳ ০</strong></div>
+ </div>
+ <h3>📂 হিসাবের বিভাগ</h3>
+ <div class="grid" id="categories"></div>
+ <h3>🕒 সাম্প্রতিক লেনদেন</h3>
+ <div class="panel" id="recent">এখনো কোনো হিসাব যোগ করা হয়নি।</div>
+</section>
+
+<section id="add" class="hidden">
+ <h3>➕ নতুন হিসাব যোগ করো</h3>
+ <div class="panel">
+  <input id="amount" type="number" min="0" placeholder="টাকার পরিমাণ">
+  <select id="type">
+   <option value="expense">খরচ</option>
+   <option value="income">আয়</option>
+  </select>
+  <select id="category"></select>
+  <input id="note" placeholder="বিবরণ (যেমন: চাল কেনা)">
+  <input id="date" type="date">
+  <button class="primary" onclick="addTransaction()">হিসাব সংরক্ষণ</button>
+ </div>
+</section>
+
+<section id="market" class="hidden">
+ <h3>🛒 বাজারের পণ্য তালিকা</h3>
+ <input id="searchProduct" placeholder="পণ্য খুঁজুন..." oninput="renderProducts()">
+ <div class="panel" id="marketList"></div>
+</section>
+
+<section id="ledger" class="hidden">
+ <h3 id="ledgerTitle">📒 হিসাবের খাতা</h3>
+ <div class="panel" id="ledgerList"></div>
+</section>
+
+<section id="settings" class="hidden">
+ <h3>⚙️ সেটিংস ও ব্যাকআপ</h3>
+ <div class="panel">
+  <label>কার্ডে দেখানোর নাম</label>
+  <input id="nameInput" placeholder="তোমার নাম">
+  <button class="primary" onclick="saveName()">নাম সংরক্ষণ</button>
+  <button class="primary" onclick="exportData()">📥 JSON ব্যাকআপ ডাউনলোড</button>
+  <label>ব্যাকআপ ফাইল ফিরিয়ে আনো</label>
+  <input type="file" id="restoreFile" accept=".json">
+  <button class="primary" onclick="restoreData()">ব্যাকআপ Restore</button>
+  <button class="primary" onclick="exportCSV()">📊 CSV হিসাব ডাউনলোড</button>
+ </div>
+</section>
+</main>
+
+<div class="nav">
+ <button onclick="show('home')">🏠<br>হোম</button>
+ <button onclick="show('add')">➕<br>যোগ</button>
+ <button onclick="show('market')">🛒<br>বাজার</button>
+ <button onclick="show('ledger')">📒<br>খাতা</button>
+ <button onclick="show('settings')">⚙️<br>সেটিংস</button>
+</div>
+
+<script>
+const cats=[
+["বাজার","🛒"],["ওষুধ","💊"],["যাতায়াত","🚌"],
+["ইন্টারনেট","🌐"],["মোবাইল","📱"],["পরিবার","👨‍👩‍👧"],
+["বাসা ভাড়া","🏠"],["বিদ্যুৎ","💡"],["গ্যাস","🔥"],
+["পানি","🚰"],["শিক্ষা","📚"],["বিনোদন","🎬"],
+["পোশাক","👕"],["অন্যান্য","📦"],["ঋণ","💰"]
+];
+const products=[
+"চাল","আটা","ময়দা","ডাল","মসুর ডাল","মুগ ডাল","ছোলা","তেল","সয়াবিন তেল",
+"লবণ","চিনি","গুড়","পেঁয়াজ","রসুন","আদা","হলুদ","মরিচ","জিরা","ধনিয়া",
+"আলু","টমেটো","বেগুন","লাউ","মিষ্টি কুমড়া","ফুলকপি","বাঁধাকপি","শসা",
+"গাজর","কাঁচা মরিচ","লেবু","পালং শাক","লাল শাক","পুঁই শাক","ঢেঁড়স",
+"মাছ","রুই মাছ","কাতলা মাছ","ইলিশ মাছ","চিংড়ি","মুরগি","গরুর মাংস",
+"খাসির মাংস","ডিম","দুধ","দই","মাখন","পাউরুটি","বিস্কুট","চা পাতা",
+"কফি","সেমাই","নুডলস","সাবান","ডিটারজেন্ট","শ্যাম্পু","টুথপেস্ট",
+"টুথব্রাশ","টিস্যু","ডিশওয়াশ","মশার কয়েল","ফিনাইল","ঝাড়ু","ময়লার ব্যাগ",
+"কলা","আপেল","কমলা","আম","পেয়ারা","পেঁপে","তরমুজ","আঙুর","আনারস",
+"নারকেল","বাদাম","খেজুর","মুড়ি","চিড়া","সুজি","বেসন","পোলাও চাল",
+"বাসমতি চাল","মসলা প্যাকেট","গোলমরিচ","এলাচ","দারুচিনি","লবঙ্গ",
+"শুকনা মরিচ","তেজপাতা","ভিনেগার","সস","আচার","পানি","মোমবাতি",
+"ম্যাচ","ব্যাটারি","কলম","খাতা","অন্যান্য"
+];
+let data=JSON.parse(localStorage.getItem("hisabBondhuData")||"[]");
+let userName=localStorage.getItem("hisabBondhuName")||"আমার হিসাব";
+let selectedCategory="বাজার";
+
+function money(n){return "৳ "+Number(n||0).toLocaleString("bn-BD")}
+function save(){localStorage.setItem("hisabBondhuData",JSON.stringify(data));render()}
+function render(){
+ let inc=data.filter(x=>x.type==="income").reduce((s,x)=>s+x.amount,0);
+ let exp=data.filter(x=>x.type==="expense").reduce((s,x)=>s+x.amount,0);
+ document.getElementById("income").textContent=money(inc);
+ document.getElementById("expense").textContent=money(exp);
+ document.getElementById("balance").textContent=money(inc-exp);
+ document.getElementById("count").textContent=data.length.toLocaleString("bn-BD");
+ document.getElementById("cardName").textContent=userName;
+ document.getElementById("debt").textContent=money(data.filter(x=>x.category==="ঋণ"&&x.type==="expense").reduce((s,x)=>s+x.amount,0));
+ let recent=data.slice(-6).reverse();
+ document.getElementById("recent").innerHTML=recent.length?recent.map(rowHTML).join(""):"এখনো কোনো হিসাব যোগ করা হয়নি।";
+ document.getElementById("ledgerList").innerHTML=data.slice().reverse().map(rowHTML).join("")||"কোনো হিসাব নেই।";
+}
+function rowHTML(x){
+ return `<div class="item"><div><b>${escapeHTML(x.note||x.category)}</b><br><small>${escapeHTML(x.category)} · ${escapeHTML(x.date||"")}</small></div><b class="${x.type==="income"?"green":"red"}">${x.type==="income"?"+":"−"}${money(x.amount)}</b></div>`;
+}
+function escapeHTML(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function show(id){
+ document.querySelectorAll("main section").forEach(s=>s.classList.add("hidden"));
+ document.getElementById(id).classList.remove("hidden");
+ if(id==="ledger")document.getElementById("ledgerTitle").textContent="📒 সব হিসাবের খাতা";
+}
+function addTransaction(){
+ let amount=Number(document.getElementById("amount").value);
+ if(!amount||amount<=0){alert("সঠিক টাকার পরিমাণ দাও");return}
+ data.push({amount,type:document.getElementById("type").value,category:document.getElementById("category").value,note:document.getElementById("note").value,date:document.getElementById("date").value});
+ document.getElementById("amount").value="";
+ document.getElementById("note").value="";
+ save();show("home");alert("হিসাব সংরক্ষণ হয়েছে");
+}
+function saveName(){
+ userName=document.getElementById("nameInput").value.trim()||"আমার হিসাব";
+ localStorage.setItem("hisabBondhuName",userName);render();alert("নাম সংরক্ষণ হয়েছে");
+}
+function renderProducts(){
+ let q=document.getElementById("searchProduct").value.toLowerCase();
+ document.getElementById("marketList").innerHTML=products.filter(p=>p.toLowerCase().includes(q)).map(p=>`<button class="product" onclick="buyProduct('${p.replace(/'/g,"\\'")}')">🛍️ ${p}</button>`).join("");
+}
+function buyProduct(p){
+ let a=prompt(p+" এর দাম কত টাকা?");
+ let amount=Number(a);
+ if(!amount||amount<=0)return;
+ data.push({amount,type:"expense",category:"বাজার",note:p,date:new Date().toISOString().slice(0,10)});
+ save();alert(p+" এর খরচ যোগ হয়েছে");
+}
+function exportData(){
+ let blob=new Blob([JSON.stringify({data,userName},null,2)],{type:"application/json"});
+ download(blob,"hisabbondhu-backup.json");
+}
+function restoreData(){
+ let f=document.getElementById("restoreFile").files[0];if(!f)return alert("ব্যাকআপ ফাইল নির্বাচন করো");
+ let r=new FileReader();r.onload=()=>{try{let o=JSON.parse(r.result);if(!Array.isArray(o.data))throw 0;data=o.data;userName=o.userName||userName;localStorage.setItem("hisabBondhuName",userName);save();alert("ব্যাকআপ ফিরিয়ে আনা হয়েছে")}catch(e){alert("ভুল ব্যাকআপ ফাইল")}};r.readAsText(f);
+}
+function exportCSV(){
+ let rows=[["তারিখ","ধরন","বিভাগ","বিবরণ","টাকা"],...data.map(x=>[x.date,x.type,x.category,x.note,x.amount])];
+ let csv="\uFEFF"+rows.map(r=>r.map(v=>'"'+String(v??"").replace(/"/g,'""')+'"').join(",")).join("\n");
+ download(new Blob([csv],{type:"text/csv;charset=utf-8"}),"hisabbondhu.csv");
+}
+function download(blob,name){
+ let a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=name;a.click();URL.revokeObjectURL(a.href);
+}
+document.getElementById("categories").innerHTML=cats.map(c=>`<button class="tile" onclick="openCategory('${c[0]}')"><span>${c[1]}</span>${c[0]}</button>`).join("");
+document.getElementById("category").innerHTML=cats.map(c=>`<option>${c[0]}</option>`).join("");
+function openCategory(c){
+ show("ledger");document.getElementById("ledgerTitle").textContent="📒 "+c+" খাতা";
+ let filtered=data.filter(x=>x.category===c).reverse();
+ document.getElementById("ledgerList").innerHTML=filtered.map(rowHTML).join("")||"এই বিভাগে কোনো হিসাব নেই।";
+}
+document.getElementById("date").value=new Date().toISOString().slice(0,10);
+document.getElementById("nameInput").value=userName;
+renderProducts();render();
+</script>
+</body>
+                                           </html>
