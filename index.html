@@ -4,14 +4,17 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <meta name="theme-color" content="#101827">
-<title>HisabBondhu 2.0</title>
+<title>HisabBondhu 2.1</title>
+
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:system-ui,"Noto Sans Bengali",sans-serif;background:#f2f5fa;color:#172033;padding-bottom:85px}
 header{background:#101827;color:white;padding:18px;display:flex;justify-content:space-between;align-items:center}
-header h2{font-size:21px}header small{color:#aab8cc}
+header h2{font-size:21px}
+header small{color:#aab8cc}
 .container{max-width:650px;margin:auto;padding:15px}
-.page{display:none}.page.active{display:block}
+.page{display:none}
+.page.active{display:block}
 button{font-family:inherit;border:0;cursor:pointer}
 .main-card{background:linear-gradient(135deg,#172b4d,#2858a3);color:white;padding:22px;border-radius:21px;box-shadow:0 8px 22px #142b5030}
 .card-top{display:flex;justify-content:space-between;align-items:center}
@@ -26,22 +29,28 @@ button{font-family:inherit;border:0;cursor:pointer}
 .section-title{font-size:17px;font-weight:800;margin:22px 0 12px}
 .stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
 .stat{background:white;border-radius:14px;padding:14px}
-.stat small{color:#7e899b}.stat strong{display:block;font-size:19px;margin-top:5px}
-.red{color:#df4c55}.green{color:#159b69}.blue{color:#2858a3}
+.stat small{color:#7e899b}
+.stat strong{display:block;font-size:19px;margin-top:5px}
+.red{color:#df4c55}
+.green{color:#159b69}
+.blue{color:#2858a3}
 .action-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
 .action{padding:14px;border-radius:12px;background:#2858a3;color:white;font-weight:750}
 .action.green-btn{background:#159b69}
 .categories{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
 .cat{background:white;border-radius:15px;padding:15px 5px;text-align:center;box-shadow:0 3px 12px #00000008}
-.cat .emoji{font-size:26px}.cat span{display:block;font-size:12px;font-weight:700;margin-top:7px}
+.cat .emoji{font-size:26px}
+.cat span{display:block;font-size:12px;font-weight:700;margin-top:7px}
 .panel{background:white;border-radius:16px;padding:15px;margin-top:12px}
 label{display:block;font-size:13px;font-weight:700;margin-top:13px}
 input,select,textarea{width:100%;padding:13px;border:1px solid #dce3ed;border-radius:11px;margin-top:7px;font:inherit;font-size:15px;background:white;outline:none}
+input:focus,select:focus,textarea:focus{border-color:#2858a3}
 .primary{background:#2858a3;color:white;padding:14px;border-radius:12px;width:100%;font-weight:800;margin-top:16px}
 .secondary{background:#edf2fa;color:#2858a3;padding:12px;border-radius:10px;font-weight:750}
 .back{background:#e8eef8;color:#2858a3;padding:10px 14px;border-radius:10px;font-weight:700}
 .item{display:flex;justify-content:space-between;gap:10px;padding:13px 0;border-bottom:1px solid #edf0f5;font-size:14px}
-.item:last-child{border:0}.item small{display:block;color:#818da0;margin-top:4px}
+.item:last-child{border:0}
+.item small{display:block;color:#818da0;margin-top:4px;overflow-wrap:anywhere}
 .item .money{font-weight:800;white-space:nowrap}
 .empty{text-align:center;padding:22px;color:#8994a5;font-size:14px}
 nav{position:fixed;bottom:0;left:0;right:0;background:white;display:flex;justify-content:space-around;padding:10px 2px calc(10px + env(safe-area-inset-bottom));box-shadow:0 -4px 18px #00000010;z-index:5}
@@ -53,10 +62,14 @@ nav button.active{color:#2858a3;font-weight:850}
 @media(min-width:500px){.categories{grid-template-columns:repeat(4,1fr)}}
 </style>
 </head>
+
 <body>
 
 <header>
- <div><h2>হিসাববন্ধু</h2><small>HisabBondhu Offline 2.0</small></div>
+ <div>
+  <h2>হিসাববন্ধু</h2>
+  <small>HisabBondhu Offline 2.1</small>
+ </div>
  <div style="font-size:27px">💳</div>
 </header>
 
@@ -64,29 +77,55 @@ nav button.active{color:#2858a3;font-weight:850}
 
 <!-- HOME -->
 <section id="home" class="page active">
+
  <div class="main-card">
   <div class="card-top">
-   <div><div class="card-label">HISABBONDHU ACCOUNT</div><div style="font-size:12px;margin-top:4px">MAIN ACCOUNT</div></div>
+   <div>
+    <div class="card-label">HISABBONDHU ACCOUNT</div>
+    <div style="font-size:12px;margin-top:4px">MAIN ACCOUNT</div>
+   </div>
    <div class="chip"></div>
   </div>
+
   <div class="card-name" id="cardName">আমার অ্যাকাউন্ট</div>
   <div class="card-label">মূল অ্যাকাউন্ট ব্যালেন্স</div>
   <div class="main-amount" id="mainBalance">৳ ০</div>
-  <div class="card-foot"><span>PERSONAL ACCOUNT</span><span>OFFLINE</span></div>
+
+  <div class="card-foot">
+   <span>PERSONAL ACCOUNT</span>
+   <span>OFFLINE</span>
+  </div>
  </div>
 
  <div class="wallet-card">
   <small>💰 খরচের জন্য আলাদা ব্যালেন্স</small>
   <div class="amount" id="spendBalance">৳ ০</div>
-  <div class="note">এই ব্যালেন্স থেকে বাজার, যাতায়াত, ওষুধসহ সব খরচ কাটা হবে।</div>
+  <div class="note">এই ব্যালেন্স থেকে সব ধরনের খরচ কাটা হবে।</div>
   <button class="primary" onclick="showPage('allocate')">＋ খরচের জন্য টাকা যোগ করো</button>
  </div>
 
+ <div class="action-row">
+  <button class="action" onclick="showPage('mainAdd')">＋ মূল অ্যাকাউন্টে টাকা</button>
+  <button class="action green-btn" onclick="showPage('allocate')">⇄ টাকা বরাদ্দ</button>
+ </div>
+
  <div class="stats">
-  <div class="stat"><small>সর্বমোট খরচ</small><strong class="red" id="totalExpense">৳ ০</strong></div>
-  <div class="stat"><small>আজকের খরচ</small><strong id="todayExpense">৳ ০</strong></div>
-  <div class="stat"><small>মোট বরাদ্দ</small><strong class="blue" id="totalAllocated">৳ ০</strong></div>
-  <div class="stat"><small>খরচের বাকি</small><strong class="green" id="remainingSpend">৳ ০</strong></div>
+  <div class="stat">
+   <small>সর্বমোট খরচ</small>
+   <strong class="red" id="totalExpense">৳ ০</strong>
+  </div>
+  <div class="stat">
+   <small>আজকের খরচ</small>
+   <strong id="todayExpense">৳ ০</strong>
+  </div>
+  <div class="stat">
+   <small>মোট বরাদ্দ</small>
+   <strong class="blue" id="totalAllocated">৳ ০</strong>
+  </div>
+  <div class="stat">
+   <small>খরচের বাকি</small>
+   <strong class="green" id="remainingSpend">৳ ০</strong>
+  </div>
  </div>
 
  <div class="section-title">📂 খরচের ক্যাটাগরি</div>
@@ -94,98 +133,139 @@ nav button.active{color:#2858a3;font-weight:850}
 
  <div class="section-title">🧾 সর্বশেষ হিসাব</div>
  <div class="panel" id="recentList"></div>
+
 </section>
 
 <!-- ALLOCATE -->
 <section id="allocate" class="page">
+
  <button class="back" onclick="showPage('home')">← ফিরে যাও</button>
  <div class="section-title">খরচের ব্যালেন্সে টাকা যোগ</div>
+
  <div class="panel">
-  <p class="note">এখানে টাকা যোগ করলে তা আলাদা খরচের ব্যালেন্সে জমা হবে। মূল অ্যাকাউন্টের ব্যালেন্স পরিবর্তন হবে না।</p>
-  <label>কত টাকা যোগ করবে?</label>
-  <input id="allocateAmount" type="number" min="1" placeholder="যেমন ২০০">
+  <div class="stat">
+   <small>বর্তমান মূল ব্যালেন্স</small>
+   <strong id="allocateMainBalance">৳ ০</strong>
+  </div>
+
+  <label>কত টাকা বরাদ্দ করবে?</label>
+  <input id="allocateAmount" type="number" min="0.01" step="0.01" placeholder="যেমন ২০০">
+
   <label>বিবরণ</label>
   <input id="allocateNote" placeholder="যেমন: এই সপ্তাহের খরচ">
-  <button class="primary" onclick="allocateMoney()">খরচের ব্যালেন্সে যোগ করো</button>
+
+  <button class="primary" onclick="allocateMoney()">টাকা বরাদ্দ করো</button>
+
+  <p class="note">বরাদ্দের টাকা মূল অ্যাকাউন্ট থেকে কেটে খরচের ব্যালেন্সে যোগ হবে।</p>
  </div>
+
 </section>
 
 <!-- MAIN ADD -->
 <section id="mainAdd" class="page">
+
  <button class="back" onclick="showPage('home')">← ফিরে যাও</button>
  <div class="section-title">মূল অ্যাকাউন্টে টাকা যোগ</div>
+
  <div class="panel">
   <label>টাকার পরিমাণ</label>
-  <input id="mainAddAmount" type="number" min="1" placeholder="টাকার পরিমাণ">
+  <input id="mainAddAmount" type="number" min="0.01" step="0.01" placeholder="টাকার পরিমাণ">
+
   <label>বিবরণ</label>
   <input id="mainAddNote" placeholder="যেমন: নতুন টাকা জমা">
+
   <button class="primary" onclick="addMainMoney()">মূল অ্যাকাউন্টে যোগ করো</button>
  </div>
+
 </section>
 
 <!-- CATEGORY FORM -->
 <section id="categoryForm" class="page">
+
  <button class="back" onclick="showPage('home')">← ফিরে যাও</button>
  <div class="section-title" id="formTitle">খরচ যোগ</div>
+
  <div class="panel">
   <div id="dynamicFields"></div>
+
   <label>মোট খরচ (টাকা)</label>
-  <input id="costAmount" type="number" min="1" placeholder="কত টাকা খরচ হয়েছে?">
+  <input id="costAmount" type="number" min="0.01" step="0.01" placeholder="কত টাকা খরচ হয়েছে?">
+
   <label>অতিরিক্ত বিবরণ</label>
   <textarea id="costNote" rows="2" placeholder="প্রয়োজন হলে বিস্তারিত লিখো"></textarea>
+
   <button class="primary" onclick="saveExpense()">খরচ সংরক্ষণ করো</button>
  </div>
+
 </section>
 
-<!-- CATEGORY LEDGER -->
+<!-- LEDGER -->
 <section id="ledger" class="page">
+
  <button class="back" onclick="showPage('home')">← ফিরে যাও</button>
  <div class="section-title" id="ledgerTitle">ক্যাটাগরির হিসাব</div>
+
  <div class="panel">
   <small>এই ক্যাটাগরির সর্বমোট খরচ</small>
   <div id="ledgerTotal" style="font-size:26px;font-weight:850;margin-top:7px">৳ ০</div>
   <button class="primary" onclick="openExpenseForm(currentCategory)">＋ নতুন খরচ যোগ</button>
  </div>
+
  <div class="section-title">এই ক্যাটাগরির লেনদেন</div>
  <div class="panel" id="ledgerList"></div>
+
 </section>
 
-<!-- ALL HISTORY -->
+<!-- HISTORY -->
 <section id="history" class="page">
+
  <div class="section-title">📜 সম্পূর্ণ লেনদেনের লগ</div>
+
  <div class="panel">
   <select id="historyFilter" onchange="renderHistory()">
    <option value="all">সব লেনদেন</option>
    <option value="expense">খরচ</option>
    <option value="allocate">খরচের ব্যালেন্সে টাকা যোগ</option>
    <option value="mainadd">মূল অ্যাকাউন্টে টাকা যোগ</option>
+   <option value="setup">প্রাথমিক ব্যালেন্স</option>
   </select>
+
   <div id="historyList"></div>
  </div>
+
 </section>
 
 <!-- SETTINGS -->
 <section id="settings" class="page">
+
  <div class="section-title">⚙️ সেটিংস</div>
+
  <div class="panel">
   <label>অ্যাকাউন্টের নাম</label>
   <input id="nameInput" placeholder="তোমার নাম">
   <button class="primary" onclick="saveName()">নাম সংরক্ষণ</button>
+
   <div class="section-title">মূল অ্যাকাউন্টে টাকা যোগ</div>
   <button class="secondary" onclick="showPage('mainAdd')">＋ টাকা যোগ করো</button>
  </div>
+
  <div class="panel">
-  <div style="font-weight:800">ডেটা ব্যাকআপ</div>
+  <div style="font-weight:800">📦 ডেটা ব্যাকআপ</div>
   <p class="note">ফোন পরিবর্তন বা ব্রাউজারের ডেটা মুছে যাওয়ার আগে ব্যাকআপ রাখবে।</p>
+
   <button class="primary" onclick="backup()">ব্যাকআপ ডাউনলোড</button>
+
   <label>ব্যাকআপ ফাইল নির্বাচন</label>
   <input type="file" id="restoreFile" accept=".json,application/json">
+
   <button class="primary" onclick="restore()">ব্যাকআপ ফিরিয়ে আনো</button>
  </div>
+
  <div class="panel">
-  <b>HisabBondhu Offline 2.0</b>
-  <p class="note">সব তথ্য এই ডিভাইসের ব্রাউজারে সংরক্ষিত হয়।</p>
+  <b>HisabBondhu Offline 2.1</b>
+  <p class="note">সব তথ্য এই ডিভাইসের ব্রাউজারে সংরক্ষিত হয়। ইন্টারনেট ছাড়াই ব্যবহার করা যাবে।</p>
  </div>
+
 </section>
 
 </main>
@@ -198,6 +278,9 @@ nav button.active{color:#2858a3;font-weight:850}
 </nav>
 
 <script>
+
+"use strict";
+
 const KEY="hisabBondhuSeparateWalletV3";
 
 const marketItems=[
@@ -213,161 +296,335 @@ const marketItems=[
 ];
 
 const cats=[
- {id:"market",name:"বাজার",icon:"🛒"},
- {id:"transport",name:"যাতায়াত",icon:"🚌"},
- {id:"medicine",name:"ওষুধ",icon:"💊"},
- {id:"internet",name:"ইন্টারনেট",icon:"🌐"},
- {id:"mobile",name:"মোবাইল",icon:"📱"},
- {id:"family",name:"পরিবার",icon:"👨‍👩‍👧"},
- {id:"online",name:"অনলাইন খরচ",icon:"💻"},
- {id:"house",name:"বাসা ভাড়া",icon:"🏠"},
- {id:"bills",name:"বিদ্যুৎ/গ্যাস/পানি",icon:"💡"},
- {id:"education",name:"শিক্ষা",icon:"📚"},
- {id:"clothes",name:"পোশাক",icon:"👕"},
- {id:"food",name:"খাবার",icon:"🍲"},
- {id:"other",name:"অন্যান্য",icon:"📦"}
+{id:"market",name:"বাজার",icon:"🛒"},
+{id:"transport",name:"যাতায়াত",icon:"🚌"},
+{id:"medicine",name:"ওষুধ",icon:"💊"},
+{id:"internet",name:"ইন্টারনেট",icon:"🌐"},
+{id:"mobile",name:"মোবাইল",icon:"📱"},
+{id:"family",name:"পরিবার",icon:"👨‍👩‍👧"},
+{id:"online",name:"অনলাইন খরচ",icon:"💻"},
+{id:"house",name:"বাসা ভাড়া",icon:"🏠"},
+{id:"bills",name:"বিদ্যুৎ/গ্যাস/পানি",icon:"💡"},
+{id:"education",name:"শিক্ষা",icon:"📚"},
+{id:"clothes",name:"পোশাক",icon:"👕"},
+{id:"food",name:"খাবার",icon:"🍲"},
+{id:"other",name:"অন্যান্য",icon:"📦"}
 ];
 
 let db=null;
 let currentCategory="market";
 
 function blankDB(){
- return {name:"আমার অ্যাকাউন্ট",mainBalance:0,spendBalance:0,totalAllocated:0,transactions:[]};
+ return {
+  version:2,
+  name:"আমার অ্যাকাউন্ট",
+  mainBalance:0,
+  spendBalance:0,
+  totalAllocated:0,
+  transactions:[]
+ };
 }
-function money(n){return "৳ "+Number(n||0).toLocaleString("bn-BD")}
+
+function money(n){
+ return "৳ "+Number(n||0).toLocaleString("bn-BD",{maximumFractionDigits:2});
+}
+
 function dateNow(){
- let d=new Date();
+ const d=new Date();
  return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
 }
-function timeNow(){return new Date().toLocaleTimeString("bn-BD")}
-function stamp(){return {date:dateNow(),time:timeNow()}}
-function persist(){localStorage.setItem(KEY,JSON.stringify(db));renderAll()}
+
+function timeNow(){
+ return new Date().toLocaleTimeString("bn-BD");
+}
+
+function stamp(){
+ return {date:dateNow(),time:timeNow()};
+}
+
+function validAmount(v){
+ return Number.isFinite(v)&&v>0;
+}
+
+function persist(){
+ try{
+  localStorage.setItem(KEY,JSON.stringify(db));
+  renderAll();
+ }catch(e){
+  alert("ডেটা সংরক্ষণ করা যায়নি। ফোনের স্টোরেজ পরীক্ষা করো।");
+ }
+}
+
+function migrateDB(data){
+ if(!data||typeof data!=="object"||!Array.isArray(data.transactions)){
+  return null;
+ }
+
+ if(typeof data.mainBalance!=="number"||!Number.isFinite(data.mainBalance)||
+    typeof data.spendBalance!=="number"||!Number.isFinite(data.spendBalance)){
+  return null;
+ }
+
+ data.version=2;
+ data.name=String(data.name||"আমার অ্যাকাউন্ট");
+ data.totalAllocated=Number(data.totalAllocated)||0;
+ data.transactions=data.transactions.filter(t=>
+  t&&typeof t==="object"&&Number.isFinite(Number(t.amount))
+ );
+
+ return data;
+}
 
 function init(){
- try{db=JSON.parse(localStorage.getItem(KEY))}catch(e){db=null}
- if(!db||!Array.isArray(db.transactions)){
+ try{
+  db=migrateDB(JSON.parse(localStorage.getItem(KEY)));
+ }catch(e){
+  db=null;
+ }
+
+ if(!db){
   db=blankDB();
-  const n=prompt("তোমার অ্যাকাউন্টের নাম লিখো:");
-  const a=Number(prompt("মূল অ্যাকাউন্টে কত টাকা আছে?"));
-  db.name=n||"আমার অ্যাকাউন্ট";
+
+  const n=prompt("তোমার অ্যাকাউন্টের নাম লিখো:")||"আমার অ্যাকাউন্ট";
+  const input=prompt("মূল অ্যাকাউন্টে কত টাকা আছে?","0");
+  const a=input===null?0:Number(input);
+
+  db.name=n.trim()||"আমার অ্যাকাউন্ট";
   db.mainBalance=Number.isFinite(a)&&a>=0?a:0;
-  db.transactions.push({type:"setup",amount:db.mainBalance,category:"মূল অ্যাকাউন্ট",note:"প্রাথমিক ব্যালেন্স",...stamp()});
+
+  db.transactions.push({
+   type:"setup",
+   amount:db.mainBalance,
+   category:"মূল অ্যাকাউন্ট",
+   note:"প্রাথমিক ব্যালেন্স",
+   ...stamp()
+  });
+
   localStorage.setItem(KEY,JSON.stringify(db));
  }
- if(typeof db.spendBalance!=="number")db.spendBalance=0;
- if(typeof db.mainBalance!=="number")db.mainBalance=0;
- if(typeof db.totalAllocated!=="number")db.totalAllocated=0;
+
  renderAll();
 }
 
 function totalExpense(){
- return db.transactions.filter(t=>t.type==="expense").reduce((s,t)=>s+Number(t.amount),0);
+ return db.transactions
+  .filter(t=>t.type==="expense")
+  .reduce((s,t)=>s+Number(t.amount),0);
 }
+
 function todayExpense(){
- return db.transactions.filter(t=>t.type==="expense"&&t.date===dateNow()).reduce((s,t)=>s+Number(t.amount),0);
+ return db.transactions
+  .filter(t=>t.type==="expense"&&t.date===dateNow())
+  .reduce((s,t)=>s+Number(t.amount),0);
 }
+
 function renderAll(){
+
  document.getElementById("cardName").textContent=db.name;
  document.getElementById("mainBalance").textContent=money(db.mainBalance);
  document.getElementById("spendBalance").textContent=money(db.spendBalance);
+
  document.getElementById("totalExpense").textContent=money(totalExpense());
  document.getElementById("todayExpense").textContent=money(todayExpense());
  document.getElementById("totalAllocated").textContent=money(db.totalAllocated);
  document.getElementById("remainingSpend").textContent=money(db.spendBalance);
+
+ document.getElementById("allocateMainBalance").textContent=money(db.mainBalance);
  document.getElementById("nameInput").value=db.name;
- renderCategories();renderRecent();renderHistory();
+
+ renderCategories();
+ renderRecent();
+ renderHistory();
 }
 
 function renderCategories(){
  document.getElementById("categories").innerHTML=cats.map(c=>
- `<button class="cat" onclick="openLedger('${c.id}')"><div class="emoji">${c.icon}</div><span>${c.name}</span></button>`
+  `<button class="cat" onclick="openLedger('${c.id}')">
+   <div class="emoji">${c.icon}</div>
+   <span>${escapeHTML(c.name)}</span>
+  </button>`
  ).join("");
 }
 
 function showPage(id){
+
  document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
- document.getElementById(id).classList.add("active");
+
+ const page=document.getElementById(id);
+ if(!page)return;
+
+ page.classList.add("active");
+
  document.querySelectorAll("nav button").forEach(b=>b.classList.remove("active"));
+
  const nav=document.querySelector(`nav button[data-page="${id}"]`);
  if(nav)nav.classList.add("active");
+
+ if(id==="allocate"){
+  document.getElementById("allocateMainBalance").textContent=money(db.mainBalance);
+ }
+
  window.scrollTo(0,0);
 }
 
+/* MAIN TO SPEND TRANSFER */
+
 function allocateMoney(){
+
  const amount=Number(document.getElementById("allocateAmount").value);
  const note=document.getElementById("allocateNote").value.trim();
- if(!Number.isFinite(amount)||amount<=0)return alert("সঠিক টাকার পরিমাণ লিখো।");
+
+ if(!validAmount(amount)){
+  return alert("সঠিক টাকার পরিমাণ লিখো।");
+ }
+
+ if(amount>db.mainBalance){
+  return alert("মূল অ্যাকাউন্টে পর্যাপ্ত টাকা নেই।");
+ }
+
+ db.mainBalance-=amount;
  db.spendBalance+=amount;
  db.totalAllocated+=amount;
- db.transactions.push({type:"allocate",amount,category:"খরচের বরাদ্দ",note:note||"খরচের জন্য টাকা যোগ",...stamp()});
+
+ db.transactions.push({
+  type:"allocate",
+  amount,
+  category:"খরচের বরাদ্দ",
+  note:note||"মূল অ্যাকাউন্ট থেকে খরচের ব্যালেন্সে স্থানান্তর",
+  ...stamp()
+ });
+
  persist();
+
  document.getElementById("allocateAmount").value="";
  document.getElementById("allocateNote").value="";
- alert("খরচের ব্যালেন্সে টাকা যোগ হয়েছে।");
+
+ alert("টাকা সফলভাবে বরাদ্দ হয়েছে।");
  showPage("home");
 }
 
+/* MAIN ACCOUNT ADD */
+
 function addMainMoney(){
+
  const amount=Number(document.getElementById("mainAddAmount").value);
  const note=document.getElementById("mainAddNote").value.trim();
- if(!Number.isFinite(amount)||amount<=0)return alert("সঠিক টাকার পরিমাণ লিখো।");
+
+ if(!validAmount(amount)){
+  return alert("সঠিক টাকার পরিমাণ লিখো।");
+ }
+
  db.mainBalance+=amount;
- db.transactions.push({type:"mainadd",amount,category:"মূল অ্যাকাউন্ট",note:note||"মূল অ্যাকাউন্টে টাকা যোগ",...stamp()});
+
+ db.transactions.push({
+  type:"mainadd",
+  amount,
+  category:"মূল অ্যাকাউন্ট",
+  note:note||"মূল অ্যাকাউন্টে টাকা যোগ",
+  ...stamp()
+ });
+
  persist();
+
  document.getElementById("mainAddAmount").value="";
  document.getElementById("mainAddNote").value="";
+
  alert("মূল অ্যাকাউন্টে টাকা যোগ হয়েছে।");
  showPage("home");
 }
 
+/* CATEGORY FORMS */
+
 function openExpenseForm(id){
+
  currentCategory=id;
+
  const c=cats.find(x=>x.id===id);
+ if(!c)return;
+
  document.getElementById("formTitle").textContent=c.name+" - খরচ যোগ";
+
  let html="";
 
  if(id==="market"){
-  html=`<label>বাজারের পণ্য নির্বাচন</label>
-  <select id="itemSelect">${marketItems.map(x=>`<option>${x}</option>`).join("")}</select>
-  <label>পরিমাণ</label><input id="itemQty" placeholder="যেমন: ২ কেজি / ১ প্যাকেট">`;
- }
- else if(id==="transport"){
-  html=`<label>যানবাহন নির্বাচন</label>
-  <select id="itemSelect">
-   <option>রিকশা</option><option>অটো</option><option>সিএনজি</option>
-   <option>বাস</option><option>ট্রেন</option><option>প্রাইভেট গাড়ি</option>
-   <option>মোটরসাইকেল</option><option>লেগুনা</option><option>অন্যান্য</option>
-  </select>
-  <label>কোথা থেকে - কোথায়</label><input id="itemQty" placeholder="যেমন: বাসন থেকে গাজীপুর">
-  <label>যাত্রীর সংখ্যা (ঐচ্ছিক)</label><input id="extraQty" type="number" placeholder="যাত্রীর সংখ্যা">`;
- }
- else if(id==="medicine"){
-  html=`<label>ওষুধের নাম</label><input id="itemSelect" placeholder="ওষুধের নাম লিখো">
-  <label>পরিমাণ / কয়টি</label><input id="itemQty" placeholder="যেমন: ১০টি / ১ পাতা">
-  <label>ফার্মেসির নাম (ঐচ্ছিক)</label><input id="extraQty" placeholder="ফার্মেসির নাম">`;
- }
- else if(id==="internet"){
-  html=`<label>ইন্টারনেটের ধরন</label><select id="itemSelect">
-   <option>Wi-Fi বিল</option><option>মোবাইল MB প্যাক</option>
-   <option>GB প্যাকেজ</option><option>মাসিক ইন্টারনেট</option>
-   <option>অন্যান্য ইন্টারনেট</option>
-  </select>
-  <label>প্যাকেজ / পরিমাণ</label><input id="itemQty" placeholder="যেমন: ১০ GB / ৩০ দিন">`;
- }
- else if(id==="mobile"){
-  html=`<label>মোবাইলের খরচের ধরন</label><select id="itemSelect">
-   <option>মোবাইল রিচার্জ</option><option>ইন্টারনেট MB</option>
-   <option>মিনিট প্যাক</option><option>SMS প্যাক</option>
-   <option>মোবাইল ব্যালেন্স</option><option>অন্যান্য</option>
-  </select>
-  <label>মোবাইল নম্বর (ঐচ্ছিক)</label><input id="itemQty" inputmode="tel" placeholder="নম্বর লিখো">
-  <label>অপারেটর</label><select id="extraQty"><option>Grameenphone</option><option>Robi</option><option>Banglalink</option><option>Airtel</option><option>Teletalk</option></select>`;
- }
- else if(id==="bills"){
-  html=`<label>বিলের ধরন</label><select id="itemSelect"><option>বিদ্যুৎ বিল</option><option>গ্যাস বিল</option><option>পানির বিল</option></select>
-  <label>বিলের মাস</label><input id="itemQty" placeholder="যেমন: ডিসেম্বর">`;
- }
- else{
+
+  html=`
+   <label>বাজারের পণ্য নির্বাচন</label>
+   <select id="itemSelect">${marketItems.map(x=>`<option>${escapeHTML(x)}</option>`).join("")}</select>
+   <label>পরিমাণ</label>
+   <input id="itemQty" placeholder="যেমন: ২ কেজি / ১ প্যাকেট">
+  `;
+
+ }else if(id==="transport"){
+
+  html=`
+   <label>যানবাহন নির্বাচন</label>
+   <select id="itemSelect">
+    <option>রিকশা</option><option>অটো</option><option>সিএনজি</option>
+    <option>বাস</option><option>ট্রেন</option><option>প্রাইভেট গাড়ি</option>
+    <option>মোটরসাইকেল</option><option>লেগুনা</option><option>অন্যান্য</option>
+   </select>
+   <label>কোথা থেকে - কোথায়</label>
+   <input id="itemQty" placeholder="যেমন: বাসন থেকে গাজীপুর">
+   <label>যাত্রীর সংখ্যা (ঐচ্ছিক)</label>
+   <input id="extraQty" type="number" min="1" placeholder="যাত্রীর সংখ্যা">
+  `;
+
+ }else if(id==="medicine"){
+
+  html=`
+   <label>ওষুধের নাম</label>
+   <input id="itemSelect" placeholder="ওষুধের নাম লিখো">
+   <label>পরিমাণ / কয়টি</label>
+   <input id="itemQty" placeholder="যেমন: ১০টি / ১ পাতা">
+   <label>ফার্মেসির নাম (ঐচ্ছিক)</label>
+   <input id="extraQty" placeholder="ফার্মেসির নাম">
+  `;
+
+ }else if(id==="internet"){
+
+  html=`
+   <label>ইন্টারনেটের ধরন</label>
+   <select id="itemSelect">
+    <option>Wi-Fi বিল</option><option>মোবাইল MB প্যাক</option>
+    <option>GB প্যাকেজ</option><option>মাসিক ইন্টারনেট</option>
+    <option>অন্যান্য ইন্টারনেট</option>
+   </select>
+   <label>প্যাকেজ / পরিমাণ</label>
+   <input id="itemQty" placeholder="যেমন: ১০ GB / ৩০ দিন">
+  `;
+
+ }else if(id==="mobile"){
+
+  html=`
+   <label>মোবাইলের খরচের ধরন</label>
+   <select id="itemSelect">
+    <option>মোবাইল রিচার্জ</option><option>ইন্টারনেট MB</option>
+    <option>মিনিট প্যাক</option><option>SMS প্যাক</option>
+    <option>মোবাইল ব্যালেন্স</option><option>অন্যান্য</option>
+   </select>
+   <label>মোবাইল নম্বর (ঐচ্ছিক)</label>
+   <input id="itemQty" inputmode="tel" placeholder="নম্বর লিখো">
+   <label>অপারেটর</label>
+   <select id="extraQty">
+    <option>Grameenphone</option><option>Robi</option>
+    <option>Banglalink</option><option>Airtel</option><option>Teletalk</option>
+   </select>
+  `;
+
+ }else if(id==="bills"){
+
+  html=`
+   <label>বিলের ধরন</label>
+   <select id="itemSelect">
+    <option>বিদ্যুৎ বিল</option><option>গ্যাস বিল</option><option>পানির বিল</option>
+   </select>
+   <label>বিলের মাস</label>
+   <input id="itemQty" placeholder="যেমন: ডিসেম্বর">
+  `;
+
+ }else{
+
   const opts={
    family:["খাবার","বাবা-মা","পরিবারের প্রয়োজন","চিকিৎসা","অন্যান্য"],
    online:["অনলাইন কেনাকাটা","অ্যাপ/সাবস্ক্রিপশন","অনলাইন সার্ভিস","অন্যান্য"],
@@ -377,99 +634,257 @@ function openExpenseForm(id){
    food:["সকালের খাবার","দুপুরের খাবার","রাতের খাবার","নাস্তা","রেস্টুরেন্ট","অন্যান্য"],
    other:["ব্যক্তিগত","জরুরি খরচ","উপহার","অন্যান্য"]
   };
+
   const arr=opts[id]||["অন্যান্য"];
-  html=`<label>খরচের ধরন</label><select id="itemSelect">${arr.map(x=>`<option>${x}</option>`).join("")}</select>
-  <label>বিবরণ</label><input id="itemQty" placeholder="বিস্তারিত লিখো">`;
+
+  html=`
+   <label>খরচের ধরন</label>
+   <select id="itemSelect">${arr.map(x=>`<option>${escapeHTML(x)}</option>`).join("")}</select>
+   <label>বিবরণ</label>
+   <input id="itemQty" placeholder="বিস্তারিত লিখো">
+  `;
  }
+
  document.getElementById("dynamicFields").innerHTML=html;
  document.getElementById("costAmount").value="";
  document.getElementById("costNote").value="";
+
  showPage("categoryForm");
 }
 
+/* SAVE EXPENSE */
+
 function saveExpense(){
+
  const amount=Number(document.getElementById("costAmount").value);
- if(!Number.isFinite(amount)||amount<=0)return alert("সঠিক খরচের পরিমাণ লিখো।");
- if(amount>db.spendBalance)return alert("খরচের ব্যালেন্সে পর্যাপ্ত টাকা নেই। আগে খরচের জন্য টাকা যোগ করো।");
+
+ if(!validAmount(amount)){
+  return alert("সঠিক খরচের পরিমাণ লিখো।");
+ }
+
+ if(amount>db.spendBalance){
+  return alert("খরচের ব্যালেন্সে পর্যাপ্ত টাকা নেই। আগে টাকা বরাদ্দ করো।");
+ }
+
  const c=cats.find(x=>x.id===currentCategory);
+ if(!c)return;
+
  const item=document.getElementById("itemSelect")?.value||c.name;
  const qty=document.getElementById("itemQty")?.value?.trim()||"";
  const extra=document.getElementById("extraQty")?.value?.trim()||"";
  const note=document.getElementById("costNote").value.trim();
+
  const details=[item,qty,extra,note].filter(Boolean).join(" • ");
+
  db.spendBalance-=amount;
+
  db.transactions.push({
-  type:"expense",amount,category:c.name,item,details,
-  note:details||c.name,...stamp()
+  type:"expense",
+  amount,
+  category:c.name,
+  categoryId:c.id,
+  item,
+  details,
+  note:details||c.name,
+  ...stamp()
  });
+
  persist();
- alert("খরচ সংরক্ষণ হয়েছে। খরচের ব্যালেন্স থেকে টাকা কাটা হয়েছে।");
+
+ alert("খরচ সংরক্ষণ হয়েছে।");
+
  openLedger(currentCategory);
 }
 
+/* LEDGER */
+
 function openLedger(id){
+
  currentCategory=id;
+
  const c=cats.find(x=>x.id===id);
- const list=db.transactions.filter(t=>t.type==="expense"&&t.category===c.name).reverse();
- const total=list.reduce((s,t)=>s+t.amount,0);
+ if(!c)return;
+
+ const list=db.transactions
+  .filter(t=>t.type==="expense"&&(t.categoryId===id||(!t.categoryId&&t.category===c.name)))
+  .reverse();
+
+ const total=list.reduce((s,t)=>s+Number(t.amount),0);
+
  document.getElementById("ledgerTitle").textContent=c.icon+" "+c.name;
  document.getElementById("ledgerTotal").textContent=money(total);
- document.getElementById("ledgerList").innerHTML=list.length?list.map(logHTML).join(""):'<div class="empty">এই ক্যাটাগরিতে এখনো কোনো খরচ নেই।</div>';
+
+ document.getElementById("ledgerList").innerHTML=list.length
+  ?list.map(logHTML).join("")
+  :'<div class="empty">এই ক্যাটাগরিতে এখনো কোনো খরচ নেই।</div>';
+
  showPage("ledger");
 }
 
-function logHTML(t){
- let sign=t.type==="expense"?"−":"＋";
- let cls=t.type==="expense"?"red":"green";
- let title=t.category||"লেনদেন";
- return `<div class="item">
-  <div><b>${title}</b>
-  <small>${escapeHTML(t.details||t.note||"লেনদেন")}</small>
-  <small>তারিখ: ${t.date||""} | সময়: ${t.time||""}</small></div>
-  <div class="money ${cls}">${sign}${money(t.amount)}</div>
- </div>`;
-}
+/* SAFE HTML */
+
 function escapeHTML(s){
- return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+ return String(s??"").replace(/[&<>"']/g,c=>({
+  "&":"&amp;",
+  "<":"&lt;",
+  ">":"&gt;",
+  '"':"&quot;",
+  "'":"&#39;"
+ }[c]));
 }
 
+function logHTML(t){
+
+ let sign="＋";
+ let cls="green";
+
+ if(t.type==="expense"){
+  sign="−";
+  cls="red";
+ }
+
+ const title=escapeHTML(t.category||"লেনদেন");
+ const details=escapeHTML(t.details||t.note||"লেনদেন");
+ const date=escapeHTML(t.date||"");
+ const time=escapeHTML(t.time||"");
+
+ return `
+  <div class="item">
+   <div>
+    <b>${title}</b>
+    <small>${details}</small>
+    <small>তারিখ: ${date} | সময়: ${time}</small>
+   </div>
+   <div class="money ${cls}">${sign}${money(t.amount)}</div>
+  </div>
+ `;
+}
+
+/* RECENT TRANSACTIONS */
+
 function renderRecent(){
+
  const list=[...db.transactions].reverse().slice(0,5);
- document.getElementById("recentList").innerHTML=list.length?list.map(logHTML).join(""):'<div class="empty">এখনো কোনো লেনদেন নেই।</div>';
+
+ document.getElementById("recentList").innerHTML=list.length
+  ?list.map(logHTML).join("")
+  :'<div class="empty">এখনো কোনো লেনদেন নেই।</div>';
 }
+
+/* HISTORY */
+
 function renderHistory(){
+
  const f=document.getElementById("historyFilter").value;
+
  let list=[...db.transactions].reverse();
- if(f!=="all")list=list.filter(t=>t.type===f);
- document.getElementById("historyList").innerHTML=list.length?list.map(logHTML).join(""):'<div class="empty">কোনো লেনদেন নেই।</div>';
+
+ if(f!=="all"){
+  list=list.filter(t=>t.type===f);
+ }
+
+ document.getElementById("historyList").innerHTML=list.length
+  ?list.map(logHTML).join("")
+  :'<div class="empty">কোনো লেনদেন নেই।</div>';
 }
+
+/* ACCOUNT NAME */
+
 function saveName(){
+
  const n=document.getElementById("nameInput").value.trim();
+
  if(!n)return alert("নাম লিখো।");
- db.name=n;persist();alert("নাম পরিবর্তন হয়েছে।");
+
+ db.name=n;
+ persist();
+
+ alert("নাম পরিবর্তন হয়েছে।");
 }
+
+/* BACKUP */
+
 function backup(){
- const blob=new Blob([JSON.stringify(db,null,2)],{type:"application/json"});
- const url=URL.createObjectURL(blob);
- const a=document.createElement("a");a.href=url;a.download="HisabBondhu-Backup.json";a.click();
- URL.revokeObjectURL(url);
+
+ try{
+
+  const exportData={
+   ...db,
+   backupVersion:2,
+   backupDate:new Date().toISOString()
+  };
+
+  const blob=new Blob(
+   [JSON.stringify(exportData,null,2)],
+   {type:"application/json"}
+  );
+
+  const url=URL.createObjectURL(blob);
+  const a=document.createElement("a");
+
+  a.href=url;
+  a.download="HisabBondhu-Backup.json";
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+
+  setTimeout(()=>URL.revokeObjectURL(url),1000);
+
+ }catch(e){
+  alert("ব্যাকআপ তৈরি করা যায়নি।");
+ }
 }
+
+/* RESTORE */
+
 function restore(){
+
  const f=document.getElementById("restoreFile").files[0];
+
  if(!f)return alert("আগে ব্যাকআপ ফাইল নির্বাচন করো।");
+
  const r=new FileReader();
+
  r.onload=()=>{
+
   try{
+
    const x=JSON.parse(r.result);
-   if(typeof x.mainBalance!=="number"||typeof x.spendBalance!=="number"||!Array.isArray(x.transactions))throw Error();
-   if(!confirm("বর্তমান হিসাবের বদলে ব্যাকআপের হিসাব বসবে। চালিয়ে যাবে?"))return;
-   db=x;persist();alert("ব্যাকআপ ফিরিয়ে আনা হয়েছে।");showPage("home");
-  }catch(e){alert("সঠিক ব্যাকআপ ফাইল নির্বাচন করো।")}
+
+   const restored=migrateDB(x);
+
+   if(!restored){
+    throw new Error("Invalid backup");
+   }
+
+   if(!confirm("বর্তমান হিসাবের বদলে ব্যাকআপের হিসাব বসবে। চালিয়ে যাবে?")){
+    return;
+   }
+
+   db=restored;
+
+   persist();
+
+   alert("ব্যাকআপ সফলভাবে ফিরিয়ে আনা হয়েছে।");
+
+   showPage("home");
+
+   document.getElementById("restoreFile").value="";
+
+  }catch(e){
+
+   alert("সঠিক HisabBondhu ব্যাকআপ ফাইল নির্বাচন করো।");
+
+  }
  };
+
+ r.onerror=()=>alert("ফাইল পড়া যায়নি।");
+
  r.readAsText(f);
 }
 
 init();
+
 </script>
 </body>
-</html>
+ </html>
