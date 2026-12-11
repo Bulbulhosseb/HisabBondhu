@@ -3,888 +3,142 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<meta name="theme-color" content="#101827">
-<title>HisabBondhu 2.1</title>
-
+<meta name="theme-color" content="#087f70">
+<title>হিসাববন্ধু — Personal Finance</title>
 <style>
-*{box-sizing:border-box;margin:0;padding:0}
-body{font-family:system-ui,"Noto Sans Bengali",sans-serif;background:#f2f5fa;color:#172033;padding-bottom:85px}
-header{background:#101827;color:white;padding:18px;display:flex;justify-content:space-between;align-items:center}
-header h2{font-size:21px}
-header small{color:#aab8cc}
-.container{max-width:650px;margin:auto;padding:15px}
-.page{display:none}
-.page.active{display:block}
-button{font-family:inherit;border:0;cursor:pointer}
-.main-card{background:linear-gradient(135deg,#172b4d,#2858a3);color:white;padding:22px;border-radius:21px;box-shadow:0 8px 22px #142b5030}
-.card-top{display:flex;justify-content:space-between;align-items:center}
-.chip{width:38px;height:28px;border-radius:7px;background:#e9ce85}
-.card-label{font-size:12px;color:#cbd8ed}
-.card-name{margin-top:24px;font-size:17px;font-weight:700}
-.main-amount{font-size:32px;font-weight:850;margin-top:4px}
-.card-foot{display:flex;justify-content:space-between;margin-top:20px;font-size:12px;color:#cbd8ed}
-.wallet-card{background:white;border-radius:18px;padding:17px;margin-top:13px;box-shadow:0 4px 15px #00000009}
-.wallet-card .amount{font-size:27px;font-weight:850;color:#159b69;margin-top:5px}
-.wallet-card small{color:#7c8799}
-.section-title{font-size:17px;font-weight:800;margin:22px 0 12px}
-.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
-.stat{background:white;border-radius:14px;padding:14px}
-.stat small{color:#7e899b}
-.stat strong{display:block;font-size:19px;margin-top:5px}
-.red{color:#df4c55}
-.green{color:#159b69}
-.blue{color:#2858a3}
-.action-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
-.action{padding:14px;border-radius:12px;background:#2858a3;color:white;font-weight:750}
-.action.green-btn{background:#159b69}
-.categories{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
-.cat{background:white;border-radius:15px;padding:15px 5px;text-align:center;box-shadow:0 3px 12px #00000008}
-.cat .emoji{font-size:26px}
-.cat span{display:block;font-size:12px;font-weight:700;margin-top:7px}
-.panel{background:white;border-radius:16px;padding:15px;margin-top:12px}
-label{display:block;font-size:13px;font-weight:700;margin-top:13px}
-input,select,textarea{width:100%;padding:13px;border:1px solid #dce3ed;border-radius:11px;margin-top:7px;font:inherit;font-size:15px;background:white;outline:none}
-input:focus,select:focus,textarea:focus{border-color:#2858a3}
-.primary{background:#2858a3;color:white;padding:14px;border-radius:12px;width:100%;font-weight:800;margin-top:16px}
-.secondary{background:#edf2fa;color:#2858a3;padding:12px;border-radius:10px;font-weight:750}
-.back{background:#e8eef8;color:#2858a3;padding:10px 14px;border-radius:10px;font-weight:700}
-.item{display:flex;justify-content:space-between;gap:10px;padding:13px 0;border-bottom:1px solid #edf0f5;font-size:14px}
-.item:last-child{border:0}
-.item small{display:block;color:#818da0;margin-top:4px;overflow-wrap:anywhere}
-.item .money{font-weight:800;white-space:nowrap}
-.empty{text-align:center;padding:22px;color:#8994a5;font-size:14px}
-nav{position:fixed;bottom:0;left:0;right:0;background:white;display:flex;justify-content:space-around;padding:10px 2px calc(10px + env(safe-area-inset-bottom));box-shadow:0 -4px 18px #00000010;z-index:5}
-nav button{background:none;color:#8490a2;font-size:11px;flex:1}
-nav button b{display:block;font-size:21px;margin-bottom:3px}
-nav button.active{color:#2858a3;font-weight:850}
-.note{font-size:12px;color:#7c8799;line-height:1.6;margin-top:8px}
-.danger{background:#fff0f0;color:#c33;padding:12px;border-radius:10px}
-@media(min-width:500px){.categories{grid-template-columns:repeat(4,1fr)}}
-</style>
+:root{--g:#087f70;--g2:#10a58d;--bg:#f3f6fa;--ink:#172033;--muted:#778397;--line:#e8edf2;--red:#d94d5a;--blue:#315eae}
+*{box-sizing:border-box;margin:0;padding:0}body{font-family:system-ui,"Noto Sans Bengali",sans-serif;background:var(--bg);color:var(--ink);padding-bottom:90px}
+button,input,select,textarea{font:inherit}button{border:0;cursor:pointer}
+header{padding:15px 17px;background:#e8f7f3;display:flex;justify-content:space-between;align-items:center}
+.brand{display:flex;gap:10px;align-items:center}.logo{width:43px;height:43px;border-radius:14px;background:white;color:var(--g);display:grid;place-items:center;font-size:25px;font-weight:900}
+header h1{font-size:20px}header small{font-size:11px;color:var(--g);font-weight:750}.headbtn{background:white;border-radius:50%;width:39px;height:39px;margin-left:5px;font-size:18px}
+main{max-width:720px;margin:auto;padding:14px}.page{display:none}.page.active{display:block}
+.hero{background:linear-gradient(135deg,#086d62,#10a58d);color:white;padding:20px;border-radius:23px;box-shadow:0 10px 24px #087f7028}
+.between{display:flex;justify-content:space-between;align-items:center;gap:9px}.hero small{color:#c9eee7}.hero-amount{font-size:33px;font-weight:850;margin:12px 0}.hero-meta{font-size:12px;color:#d9f5ef;display:flex;gap:15px;flex-wrap:wrap}
+.month{background:#ffffff20;color:white;border:1px solid #ffffff55;border-radius:10px;padding:7px;width:auto}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:12px 0}.tile,.panel,.account{background:white;border-radius:16px;padding:14px;box-shadow:0 3px 13px #14213b08}
+.tile small{color:var(--muted)}.tile strong{display:block;font-size:19px;margin-top:5px}.green{color:var(--g)}.red{color:var(--red)}.blue{color:var(--blue)}
+.heading{display:flex;align-items:center;justify-content:space-between;margin:20px 2px 10px}.heading h2{font-size:17px}.link{background:none;color:var(--g);font-weight:800;padding:5px}
+.account-list{display:grid;gap:9px}.account{display:flex;align-items:center;gap:11px;cursor:pointer}.acct-icon{width:45px;height:45px;border-radius:14px;background:#e9f6f2;display:grid;place-items:center;font-size:22px}.acct-info{flex:1;min-width:0}.acct-info b{display:block}.acct-info small{color:var(--muted)}.acct-bal{font-weight:850;white-space:nowrap}
+.quick{display:grid;grid-template-columns:repeat(5,1fr);gap:7px;margin-top:12px}.quick button{background:white;border-radius:14px;padding:11px 3px;box-shadow:0 3px 12px #14213b08}.quick i{font-style:normal;font-size:21px;display:block}.quick span{font-size:10px;font-weight:750;display:block;margin-top:5px}
+.bill-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}.bill-tile{background:white;border-radius:15px;padding:13px 5px;text-align:center;box-shadow:0 3px 12px #14213b08}.bill-tile i{font-style:normal;font-size:25px;display:block}.bill-tile b{font-size:12px;display:block;margin-top:6px}
+.nav{position:fixed;z-index:10;bottom:0;left:0;right:0;background:white;display:flex;justify-content:space-around;padding:8px 3px calc(8px + env(safe-area-inset-bottom));box-shadow:0 -4px 18px #14213b12}.nav button{background:none;color:#8994a3;font-size:10px;flex:1}.nav b{font-size:21px;display:block;margin-bottom:2px}.nav button.active{color:var(--g);font-weight:850}.nav .add{background:var(--g);color:white;border-radius:50%;max-width:55px;height:55px;margin-top:-20px}.nav .add b{font-size:27px}
+.primary,.secondary,.danger{padding:12px 14px;border-radius:11px;font-weight:800}.primary{background:var(--g);color:white}.secondary{background:#eaf5f2;color:var(--g)}.danger{background:#fff0f1;color:var(--red)}.full{width:100%;margin-top:12px}.small{font-size:12px;padding:8px 10px}
+label{display:block;font-size:13px;font-weight:750;margin:12px 0 5px}input,select,textarea{width:100%;padding:12px;border:1px solid #dfe6ee;border-radius:10px;background:white;color:var(--ink);outline:none}input:focus,select:focus,textarea:focus{border-color:var(--g)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:9px}.row{display:flex;align-items:center;gap:10px;padding:12px 0;border-bottom:1px solid var(--line)}.row:last-child{border:0}.rowmain{flex:1;min-width:0}.rowmain b{display:block}.rowmain small{display:block;color:var(--muted);font-size:12px;margin-top:3px}.amount{font-weight:850;white-space:nowrap}.empty{text-align:center;padding:22px;color:#8994a5}.note{font-size:12px;color:var(--muted);line-height:1.6;margin-top:8px}.pill{display:inline-block;background:#eaf5f2;color:var(--g);padding:4px 8px;border-radius:20px;font-size:11px;font-weight:750}
+.tabs{display:flex;gap:7px;overflow:auto;margin:10px 0}.tabs button{background:#e9eef3;color:#536174;border-radius:20px;padding:8px 12px;font-size:12px;white-space:nowrap}.tabs button.active{background:var(--g);color:white}
+.progress{height:8px;background:#edf0f4;border-radius:20px;margin-top:8px;overflow:hidden}.progress span{display:block;height:100%;background:var(--g)}
+.modalback{display:none;position:fixed;inset:0;background:#11182788;z-index:20;align-items:flex-end;justify-content:center}.modalback.show{display:flex}.modal{width:100%;max-width:650px;max-height:92vh;overflow:auto;background:var(--bg);border-radius:22px 22px 0 0;padding:17px}.modalhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}.close{background:#e6edf1;border-radius:50%;width:35px;height:35px;font-size:21px}
+.receipt{border:1px dashed #a9b8c4;border-radius:13px;padding:15px;margin-top:12px;background:white}.receipt h3{text-align:center;margin-bottom:10px}.receipt p{display:flex;justify-content:space-between;gap:12px;padding:6px 0;border-bottom:1px solid var(--line);font-size:13px}.receipt p:last-child{border:0}
+@media(min-width:560px){main{padding:20px}.stats{grid-template-columns:repeat(4,1fr)}.account-list{grid-template-columns:1fr 1fr}}
+ </style>
 </head>
-
 <body>
-
-<header>
- <div>
-  <h2>হিসাববন্ধু</h2>
-  <small>HisabBondhu Offline 2.1</small>
- </div>
- <div style="font-size:27px">💳</div>
-</header>
-
-<main class="container">
-
-<!-- HOME -->
+<header><div class="brand"><div class="logo">৳</div><div><h1>হিসাববন্ধু</h1><small>PERSONAL FINANCE MANAGER</small></div></div><div><button class="headbtn" onclick="showPage('reminders')" title="রিমাইন্ডার">♧</button><button class="headbtn" onclick="showPage('settings')" title="সেটিংস">⚙</button></div></header>
+<main>
 <section id="home" class="page active">
-
- <div class="main-card">
-  <div class="card-top">
-   <div>
-    <div class="card-label">HISABBONDHU ACCOUNT</div>
-    <div style="font-size:12px;margin-top:4px">MAIN ACCOUNT</div>
-   </div>
-   <div class="chip"></div>
-  </div>
-
-  <div class="card-name" id="cardName">আমার অ্যাকাউন্ট</div>
-  <div class="card-label">মূল অ্যাকাউন্ট ব্যালেন্স</div>
-  <div class="main-amount" id="mainBalance">৳ ০</div>
-
-  <div class="card-foot">
-   <span>PERSONAL ACCOUNT</span>
-   <span>OFFLINE</span>
-  </div>
- </div>
-
- <div class="wallet-card">
-  <small>💰 খরচের জন্য আলাদা ব্যালেন্স</small>
-  <div class="amount" id="spendBalance">৳ ০</div>
-  <div class="note">এই ব্যালেন্স থেকে সব ধরনের খরচ কাটা হবে।</div>
-  <button class="primary" onclick="showPage('allocate')">＋ খরচের জন্য টাকা যোগ করো</button>
- </div>
-
- <div class="action-row">
-  <button class="action" onclick="showPage('mainAdd')">＋ মূল অ্যাকাউন্টে টাকা</button>
-  <button class="action green-btn" onclick="showPage('allocate')">⇄ টাকা বরাদ্দ</button>
- </div>
-
- <div class="stats">
-  <div class="stat">
-   <small>সর্বমোট খরচ</small>
-   <strong class="red" id="totalExpense">৳ ০</strong>
-  </div>
-  <div class="stat">
-   <small>আজকের খরচ</small>
-   <strong id="todayExpense">৳ ০</strong>
-  </div>
-  <div class="stat">
-   <small>মোট বরাদ্দ</small>
-   <strong class="blue" id="totalAllocated">৳ ০</strong>
-  </div>
-  <div class="stat">
-   <small>খরচের বাকি</small>
-   <strong class="green" id="remainingSpend">৳ ০</strong>
-  </div>
- </div>
-
- <div class="section-title">📂 খরচের ক্যাটাগরি</div>
- <div class="categories" id="categories"></div>
-
- <div class="section-title">🧾 সর্বশেষ হিসাব</div>
- <div class="panel" id="recentList"></div>
-
+ <div class="hero"><div class="between"><div><small id="hello">স্বাগতম</small><div style="font-weight:800">সর্বমোট ব্যালেন্স</div></div><input id="homeMonth" class="month" type="month" onchange="renderHome()"></div><div class="hero-amount" id="totalBalance">৳ ০</div><div class="hero-meta"><span id="acctCount">▣ ০ অ্যাকাউন্ট</span><span id="savingMeta">♧ সঞ্চয় ৳০</span><span id="dueMeta">▤ পাওনা ৳০</span></div></div>
+ <div class="stats"><div class="tile"><small>এই মাসের আয়</small><strong class="green" id="monthIncome">৳ ০</strong></div><div class="tile"><small>এই মাসের খরচ</small><strong class="red" id="monthExpense">৳ ০</strong></div><div class="tile"><small>সঞ্চয়</small><strong id="savings">৳ ০</strong></div><div class="tile"><small>বিল পেমেন্ট</small><strong id="billTotal">৳ ০</strong></div></div>
+ <div class="heading"><h2>আমার অ্যাকাউন্ট</h2><button class="link" onclick="showPage('accounts')">সব দেখো →</button></div><div class="account-list" id="homeAccounts"></div>
+ <div class="quick"><button onclick="openTxn('income')"><i>⬇️</i><span>আয়</span></button><button onclick="openTxn('expense')"><i>⬆️</i><span>খরচ</span></button><button onclick="openTxn('transfer')"><i>⇄</i><span>ট্রান্সফার</span></button><button onclick="openTxn('due')"><i>🤝</i><span>ধার/পাওনা</span></button><button onclick="showPage('bills')"><i>🧾</i><span>বিল পে</span></button></div>
+ <div class="heading"><h2>সাম্প্রতিক লেনদেন</h2><button class="link" onclick="showPage('history')">সব →</button></div><div class="panel" id="recent"></div>
 </section>
 
-<!-- ALLOCATE -->
-<section id="allocate" class="page">
+<section id="accounts" class="page"><div class="heading"><h2>আমার অ্যাকাউন্ট</h2><button class="primary small" onclick="openAccount()">＋ যোগ</button></div><div class="tabs" id="accountTabs"><button class="active" onclick="filterAccounts('all',this)">সব</button><button onclick="filterAccounts('cash',this)">ক্যাশ</button><button onclick="filterAccounts('bank',this)">ব্যাংক</button><button onclick="filterAccounts('wallet',this)">মোবাইল ব্যাংকিং</button><button onclick="filterAccounts('card',this)">কার্ড</button><button onclick="filterAccounts('savings',this)">সঞ্চয়</button></div><div class="account-list" id="allAccounts"></div><button class="primary full" onclick="openAccount()">＋ নতুন অ্যাকাউন্ট</button></section>
 
- <button class="back" onclick="showPage('home')">← ফিরে যাও</button>
- <div class="section-title">খরচের ব্যালেন্সে টাকা যোগ</div>
+<section id="bills" class="page"><div class="heading"><h2>Bill Pay / বিল পেমেন্ট</h2><span class="pill">ম্যানুয়াল রেকর্ড</span></div><p class="note">এখানে বিলের তথ্য ও পেমেন্ট রেকর্ড সংরক্ষণ হবে। এই সংস্করণে বাস্তবে টাকা পাঠানো হয় না।</p><div class="bill-grid" id="billTypes"></div><div class="heading"><h2>সাম্প্রতিক বিল</h2><button class="link" onclick="showPage('billhistory')">সব বিল →</button></div><div class="panel" id="recentBills"></div><button class="secondary full" onclick="openBill('অন্যান্য বিল')">＋ অন্যান্য বিল যোগ</button></section>
 
- <div class="panel">
-  <div class="stat">
-   <small>বর্তমান মূল ব্যালেন্স</small>
-   <strong id="allocateMainBalance">৳ ০</strong>
-  </div>
+<section id="billhistory" class="page"><div class="heading"><h2>বিল পেমেন্ট হিস্ট্রি</h2><button class="secondary small" onclick="exportBills()">Export CSV</button></div><div class="panel"><label>বিলের ধরন</label><select id="billFilter" onchange="renderBillHistory()"><option value="all">সব বিল</option><option>বিদ্যুৎ বিল</option><option>গ্যাস বিল</option><option>পানির বিল</option><option>মোবাইল রিচার্জ</option><option>ইন্টারনেট বিল</option><option>টিভি/কেবল বিল</option><option>শিক্ষা ফি</option><option>ক্রেডিট কার্ড বিল</option><option>ইনস্যুরেন্স</option><option>অন্যান্য বিল</option></select></div><div class="panel" id="billHistoryList"></div></section>
 
-  <label>কত টাকা বরাদ্দ করবে?</label>
-  <input id="allocateAmount" type="number" min="0.01" step="0.01" placeholder="যেমন ২০০">
+<section id="history" class="page"><div class="heading"><h2>লেনদেনের হিস্ট্রি</h2><button class="secondary small" onclick="exportCSV()">CSV Export</button></div><div class="panel"><div class="grid2"><div><label>লেনদেনের ধরন</label><select id="histType" onchange="renderHistory()"><option value="all">সব</option><option value="income">আয়</option><option value="expense">খরচ</option><option value="transfer">ট্রান্সফার</option><option value="bill">বিল</option><option value="due">ধার/পাওনা</option></select></div><div><label>মাস</label><input id="histMonth" type="month" onchange="renderHistory()"></div></div><label>খুঁজুন</label><input id="histSearch" placeholder="বিবরণ খুঁজুন..." oninput="renderHistory()"></div><div class="panel" id="historyList"></div></section>
 
-  <label>বিবরণ</label>
-  <input id="allocateNote" placeholder="যেমন: এই সপ্তাহের খরচ">
+<section id="budget" class="page"><div class="heading"><h2>মাসিক বাজেট</h2><button class="primary small" onclick="openBudget()">＋ বাজেট</button></div><label>মাস নির্বাচন</label><input id="budgetMonth" type="month" onchange="renderBudgets()"><div id="budgetList"></div><div class="heading"><h2>সঞ্চয়ের লক্ষ্য</h2><button class="secondary small" onclick="openGoal()">＋ লক্ষ্য</button></div><div id="goalList"></div></section>
 
-  <button class="primary" onclick="allocateMoney()">টাকা বরাদ্দ করো</button>
+<section id="reports" class="page"><div class="heading"><h2>রিপোর্ট</h2></div><label>মাস নির্বাচন</label><input id="reportMonth" type="month" onchange="renderReports()"><div class="stats"><div class="tile"><small>আয়</small><strong class="green" id="rIncome">৳০</strong></div><div class="tile"><small>খরচ</small><strong class="red" id="rExpense">৳০</strong></div></div><div class="panel"><b>ক্যাটাগরি অনুযায়ী খরচ</b><div id="categoryReport"></div></div></section>
 
-  <p class="note">বরাদ্দের টাকা মূল অ্যাকাউন্ট থেকে কেটে খরচের ব্যালেন্সে যোগ হবে।</p>
- </div>
+<section id="more" class="page"><div class="heading"><h2>অন্যান্য ফিচার</h2></div><div class="panel">
+ <div class="row" onclick="showPage('reports')" style="cursor:pointer">📊 <div class="rowmain"><b>রিপোর্ট</b><small>মাসিক আয়-ব্যয়ের বিশ্লেষণ</small></div>›</div>
+ <div class="row" onclick="showPage('accounts')" style="cursor:pointer">🏦 <div class="rowmain"><b>সব অ্যাকাউন্ট</b><small>ব্যাংক, ক্যাশ, ওয়ালেট ও কার্ড</small></div>›</div>
+ <div class="row" onclick="showPage('billhistory')" style="cursor:pointer">🧾 <div class="rowmain"><b>বিল হিস্ট্রি</b><small>সব বিল পেমেন্ট রেকর্ড</small></div>›</div>
+ <div class="row" onclick="showPage('budget')" style="cursor:pointer">🐷 <div class="rowmain"><b>বাজেট ও সঞ্চয় লক্ষ্য</b><small>পরিকল্পনা ও অগ্রগতি</small></div>›</div>
+ <div class="row" onclick="showPage('reminders')" style="cursor:pointer">🔔 <div class="rowmain"><b>রিমাইন্ডার</b><small>আসন্ন বিল ও ধার পরিশোধ</small></div>›</div>
+ <div class="row" onclick="showPage('settings')" style="cursor:pointer">⚙️ <div class="rowmain"><b>সেটিংস ও ব্যাকআপ</b><small>প্রোফাইল ও ডেটা সংরক্ষণ</small></div>›</div>
+ </div></section>
 
-</section>
+<section id="reminders" class="page"><div class="heading"><h2>রিমাইন্ডার</h2></div><div class="panel" id="reminderList"></div><p class="note">এই রিমাইন্ডার অ্যাপের ভেতরে দেখা যায়; ফোনে Push Notification পাঠায় না।</p></section>
 
-<!-- MAIN ADD -->
-<section id="mainAdd" class="page">
-
- <button class="back" onclick="showPage('home')">← ফিরে যাও</button>
- <div class="section-title">মূল অ্যাকাউন্টে টাকা যোগ</div>
-
- <div class="panel">
-  <label>টাকার পরিমাণ</label>
-  <input id="mainAddAmount" type="number" min="0.01" step="0.01" placeholder="টাকার পরিমাণ">
-
-  <label>বিবরণ</label>
-  <input id="mainAddNote" placeholder="যেমন: নতুন টাকা জমা">
-
-  <button class="primary" onclick="addMainMoney()">মূল অ্যাকাউন্টে যোগ করো</button>
- </div>
-
-</section>
-
-<!-- CATEGORY FORM -->
-<section id="categoryForm" class="page">
-
- <button class="back" onclick="showPage('home')">← ফিরে যাও</button>
- <div class="section-title" id="formTitle">খরচ যোগ</div>
-
- <div class="panel">
-  <div id="dynamicFields"></div>
-
-  <label>মোট খরচ (টাকা)</label>
-  <input id="costAmount" type="number" min="0.01" step="0.01" placeholder="কত টাকা খরচ হয়েছে?">
-
-  <label>অতিরিক্ত বিবরণ</label>
-  <textarea id="costNote" rows="2" placeholder="প্রয়োজন হলে বিস্তারিত লিখো"></textarea>
-
-  <button class="primary" onclick="saveExpense()">খরচ সংরক্ষণ করো</button>
- </div>
-
-</section>
-
-<!-- LEDGER -->
-<section id="ledger" class="page">
-
- <button class="back" onclick="showPage('home')">← ফিরে যাও</button>
- <div class="section-title" id="ledgerTitle">ক্যাটাগরির হিসাব</div>
-
- <div class="panel">
-  <small>এই ক্যাটাগরির সর্বমোট খরচ</small>
-  <div id="ledgerTotal" style="font-size:26px;font-weight:850;margin-top:7px">৳ ০</div>
-  <button class="primary" onclick="openExpenseForm(currentCategory)">＋ নতুন খরচ যোগ</button>
- </div>
-
- <div class="section-title">এই ক্যাটাগরির লেনদেন</div>
- <div class="panel" id="ledgerList"></div>
-
-</section>
-
-<!-- HISTORY -->
-<section id="history" class="page">
-
- <div class="section-title">📜 সম্পূর্ণ লেনদেনের লগ</div>
-
- <div class="panel">
-  <select id="historyFilter" onchange="renderHistory()">
-   <option value="all">সব লেনদেন</option>
-   <option value="expense">খরচ</option>
-   <option value="allocate">খরচের ব্যালেন্সে টাকা যোগ</option>
-   <option value="mainadd">মূল অ্যাকাউন্টে টাকা যোগ</option>
-   <option value="setup">প্রাথমিক ব্যালেন্স</option>
-  </select>
-
-  <div id="historyList"></div>
- </div>
-
-</section>
-
-<!-- SETTINGS -->
-<section id="settings" class="page">
-
- <div class="section-title">⚙️ সেটিংস</div>
-
- <div class="panel">
-  <label>অ্যাকাউন্টের নাম</label>
-  <input id="nameInput" placeholder="তোমার নাম">
-  <button class="primary" onclick="saveName()">নাম সংরক্ষণ</button>
-
-  <div class="section-title">মূল অ্যাকাউন্টে টাকা যোগ</div>
-  <button class="secondary" onclick="showPage('mainAdd')">＋ টাকা যোগ করো</button>
- </div>
-
- <div class="panel">
-  <div style="font-weight:800">📦 ডেটা ব্যাকআপ</div>
-  <p class="note">ফোন পরিবর্তন বা ব্রাউজারের ডেটা মুছে যাওয়ার আগে ব্যাকআপ রাখবে।</p>
-
-  <button class="primary" onclick="backup()">ব্যাকআপ ডাউনলোড</button>
-
-  <label>ব্যাকআপ ফাইল নির্বাচন</label>
-  <input type="file" id="restoreFile" accept=".json,application/json">
-
-  <button class="primary" onclick="restore()">ব্যাকআপ ফিরিয়ে আনো</button>
- </div>
-
- <div class="panel">
-  <b>HisabBondhu Offline 2.1</b>
-  <p class="note">সব তথ্য এই ডিভাইসের ব্রাউজারে সংরক্ষিত হয়। ইন্টারনেট ছাড়াই ব্যবহার করা যাবে।</p>
- </div>
-
-</section>
-
+<section id="settings" class="page"><div class="heading"><h2>সেটিংস</h2></div><div class="panel"><label>তোমার নাম</label><input id="profile" placeholder="নাম"><button class="primary full" onclick="saveProfile()">নাম সংরক্ষণ</button></div><div class="panel"><b>ডেটা ব্যাকআপ</b><p class="note">ফোন পরিবর্তনের আগে JSON ব্যাকআপ ডাউনলোড করো।</p><button class="primary full" onclick="backup()">⬇ ব্যাকআপ ডাউনলোড</button><label>ব্যাকআপ ফাইল</label><input id="restoreFile" type="file" accept=".json,application/json"><button class="secondary full" onclick="restore()">ব্যাকআপ ফিরিয়ে আনো</button></div><div class="panel"><b>ডেটা মুছে ফেলা</b><button class="danger full" onclick="clearData()">সব ডেটা মুছে ফেলো</button></div><div class="panel"><b>গুরুত্বপূর্ণ তথ্য</b><p class="note">HisabBondhu বর্তমানে অফলাইন ম্যানুয়াল হিসাবরক্ষক। কোনো ব্যাংক, MFS বা বিল প্রদানকারীর সঙ্গে লাইভ সংযোগ নেই। PIN, OTP বা পাসওয়ার্ড কখনো এখানে লিখবে না। ভবিষ্যতে বাস্তব পেমেন্টের জন্য অনুমোদিত পেমেন্ট গেটওয়ে/API ও নিরাপদ সার্ভার ইন্টিগ্রেশন প্রয়োজন হবে।</p></div></section>
 </main>
 
-<nav>
- <button class="active" data-page="home" onclick="showPage('home')"><b>⌂</b>হোম</button>
- <button data-page="allocate" onclick="showPage('allocate')"><b>＋</b>বরাদ্দ</button>
- <button data-page="history" onclick="showPage('history')"><b>📜</b>লগ</button>
- <button data-page="settings" onclick="showPage('settings')"><b>⚙</b>সেটিংস</button>
-</nav>
+<nav class="nav"><button class="active" data-page="home" onclick="showPage('home')"><b>⌂</b>হোম</button><button data-page="history" onclick="showPage('history')"><b>▤</b>হিস্ট্রি</button><button class="add" onclick="openTxn('expense')"><b>＋</b></button><button data-page="bills" onclick="showPage('bills')"><b>🧾</b>বিল পে</button><button data-page="more" onclick="showPage('more')"><b>▦</b>আরও</button></nav>
+<div class="modalback" id="modalBack" onclick="if(event.target===this)closeModal()"><div class="modal"><div class="modalhead"><h2 id="modalTitle">নতুন তথ্য</h2><button class="close" onclick="closeModal()">×</button></div><div id="modalBody"></div></div></div>
 
 <script>
-
-"use strict";
-
-const KEY="hisabBondhuSeparateWalletV3";
-
-const marketItems=[
-"চাল","আতপ চাল","মিনিকেট চাল","ডাল","মসুর ডাল","মুগ ডাল","ছোলা","আটা","ময়দা","সুজি",
-"লবণ","চিনি","গুড়","সয়াবিন তেল","সরিষার তেল","পেঁয়াজ","রসুন","আদা","আলু","মিষ্টি আলু",
-"টমেটো","বেগুন","লাউ","কুমড়া","পটল","ঢেঁড়স","শসা","গাজর","ফুলকপি","বাঁধাকপি",
-"মুলা","শাক","পালং শাক","কাঁচা মরিচ","লেবু","ধনেপাতা","কলা","আপেল","কমলা","আম",
-"পেঁপে","তরমুজ","ডিম","মুরগি","গরুর মাংস","খাসির মাংস","মাছ","রুই মাছ","কাতলা মাছ","ইলিশ মাছ",
-"চিংড়ি","শুঁটকি","দুধ","দই","মাখন","পনির","পাউরুটি","বিস্কুট","চা পাতা","কফি",
-"সেমাই","নুডলস","সস","সাবান","ডিটারজেন্ট","শ্যাম্পু","টুথপেস্ট","টুথব্রাশ","ডিশওয়াশ","টিস্যু",
-"টয়লেট ক্লিনার","মশার কয়েল","মশার স্প্রে","ঝাড়ু","ময়লার ব্যাগ","ঘি","মধু","বাদাম","কিশমিশ","খেজুর",
-"পানি","জুস","আইসক্রিম","চিপস","চকলেট","অন্যান্য বাজার"
-];
-
-const cats=[
-{id:"market",name:"বাজার",icon:"🛒"},
-{id:"transport",name:"যাতায়াত",icon:"🚌"},
-{id:"medicine",name:"ওষুধ",icon:"💊"},
-{id:"internet",name:"ইন্টারনেট",icon:"🌐"},
-{id:"mobile",name:"মোবাইল",icon:"📱"},
-{id:"family",name:"পরিবার",icon:"👨‍👩‍👧"},
-{id:"online",name:"অনলাইন খরচ",icon:"💻"},
-{id:"house",name:"বাসা ভাড়া",icon:"🏠"},
-{id:"bills",name:"বিদ্যুৎ/গ্যাস/পানি",icon:"💡"},
-{id:"education",name:"শিক্ষা",icon:"📚"},
-{id:"clothes",name:"পোশাক",icon:"👕"},
-{id:"food",name:"খাবার",icon:"🍲"},
-{id:"other",name:"অন্যান্য",icon:"📦"}
-];
-
-let db=null;
-let currentCategory="market";
-
-function blankDB(){
- return {
-  version:2,
-  name:"আমার অ্যাকাউন্ট",
-  mainBalance:0,
-  spendBalance:0,
-  totalAllocated:0,
-  transactions:[]
- };
-}
-
-function money(n){
- return "৳ "+Number(n||0).toLocaleString("bn-BD",{maximumFractionDigits:2});
-}
-
-function dateNow(){
- const d=new Date();
- return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
-}
-
-function timeNow(){
- return new Date().toLocaleTimeString("bn-BD");
-}
-
-function stamp(){
- return {date:dateNow(),time:timeNow()};
-}
-
-function validAmount(v){
- return Number.isFinite(v)&&v>0;
-}
-
-function persist(){
- try{
-  localStorage.setItem(KEY,JSON.stringify(db));
-  renderAll();
- }catch(e){
-  alert("ডেটা সংরক্ষণ করা যায়নি। ফোনের স্টোরেজ পরীক্ষা করো।");
- }
-}
-
-function migrateDB(data){
- if(!data||typeof data!=="object"||!Array.isArray(data.transactions)){
-  return null;
- }
-
- if(typeof data.mainBalance!=="number"||!Number.isFinite(data.mainBalance)||
-    typeof data.spendBalance!=="number"||!Number.isFinite(data.spendBalance)){
-  return null;
- }
-
- data.version=2;
- data.name=String(data.name||"আমার অ্যাকাউন্ট");
- data.totalAllocated=Number(data.totalAllocated)||0;
- data.transactions=data.transactions.filter(t=>
-  t&&typeof t==="object"&&Number.isFinite(Number(t.amount))
- );
-
- return data;
-}
-
-function init(){
- try{
-  db=migrateDB(JSON.parse(localStorage.getItem(KEY)));
- }catch(e){
-  db=null;
- }
-
- if(!db){
-  db=blankDB();
-
-  const n=prompt("তোমার অ্যাকাউন্টের নাম লিখো:")||"আমার অ্যাকাউন্ট";
-  const input=prompt("মূল অ্যাকাউন্টে কত টাকা আছে?","0");
-  const a=input===null?0:Number(input);
-
-  db.name=n.trim()||"আমার অ্যাকাউন্ট";
-  db.mainBalance=Number.isFinite(a)&&a>=0?a:0;
-
-  db.transactions.push({
-   type:"setup",
-   amount:db.mainBalance,
-   category:"মূল অ্যাকাউন্ট",
-   note:"প্রাথমিক ব্যালেন্স",
-   ...stamp()
-  });
-
-  localStorage.setItem(KEY,JSON.stringify(db));
- }
-
- renderAll();
-}
-
-function totalExpense(){
- return db.transactions
-  .filter(t=>t.type==="expense")
-  .reduce((s,t)=>s+Number(t.amount),0);
-}
-
-function todayExpense(){
- return db.transactions
-  .filter(t=>t.type==="expense"&&t.date===dateNow())
-  .reduce((s,t)=>s+Number(t.amount),0);
-}
-
-function renderAll(){
-
- document.getElementById("cardName").textContent=db.name;
- document.getElementById("mainBalance").textContent=money(db.mainBalance);
- document.getElementById("spendBalance").textContent=money(db.spendBalance);
-
- document.getElementById("totalExpense").textContent=money(totalExpense());
- document.getElementById("todayExpense").textContent=money(todayExpense());
- document.getElementById("totalAllocated").textContent=money(db.totalAllocated);
- document.getElementById("remainingSpend").textContent=money(db.spendBalance);
-
- document.getElementById("allocateMainBalance").textContent=money(db.mainBalance);
- document.getElementById("nameInput").value=db.name;
-
- renderCategories();
- renderRecent();
- renderHistory();
-}
-
-function renderCategories(){
- document.getElementById("categories").innerHTML=cats.map(c=>
-  `<button class="cat" onclick="openLedger('${c.id}')">
-   <div class="emoji">${c.icon}</div>
-   <span>${escapeHTML(c.name)}</span>
-  </button>`
- ).join("");
-}
-
-function showPage(id){
-
- document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
-
- const page=document.getElementById(id);
- if(!page)return;
-
- page.classList.add("active");
-
- document.querySelectorAll("nav button").forEach(b=>b.classList.remove("active"));
-
- const nav=document.querySelector(`nav button[data-page="${id}"]`);
- if(nav)nav.classList.add("active");
-
- if(id==="allocate"){
-  document.getElementById("allocateMainBalance").textContent=money(db.mainBalance);
- }
-
- window.scrollTo(0,0);
-}
-
-/* MAIN TO SPEND TRANSFER */
-
-function allocateMoney(){
-
- const amount=Number(document.getElementById("allocateAmount").value);
- const note=document.getElementById("allocateNote").value.trim();
-
- if(!validAmount(amount)){
-  return alert("সঠিক টাকার পরিমাণ লিখো।");
- }
-
- if(amount>db.mainBalance){
-  return alert("মূল অ্যাকাউন্টে পর্যাপ্ত টাকা নেই।");
- }
-
- db.mainBalance-=amount;
- db.spendBalance+=amount;
- db.totalAllocated+=amount;
-
- db.transactions.push({
-  type:"allocate",
-  amount,
-  category:"খরচের বরাদ্দ",
-  note:note||"মূল অ্যাকাউন্ট থেকে খরচের ব্যালেন্সে স্থানান্তর",
-  ...stamp()
- });
-
- persist();
-
- document.getElementById("allocateAmount").value="";
- document.getElementById("allocateNote").value="";
-
- alert("টাকা সফলভাবে বরাদ্দ হয়েছে।");
- showPage("home");
-}
-
-/* MAIN ACCOUNT ADD */
-
-function addMainMoney(){
-
- const amount=Number(document.getElementById("mainAddAmount").value);
- const note=document.getElementById("mainAddNote").value.trim();
-
- if(!validAmount(amount)){
-  return alert("সঠিক টাকার পরিমাণ লিখো।");
- }
-
- db.mainBalance+=amount;
-
- db.transactions.push({
-  type:"mainadd",
-  amount,
-  category:"মূল অ্যাকাউন্ট",
-  note:note||"মূল অ্যাকাউন্টে টাকা যোগ",
-  ...stamp()
- });
-
- persist();
-
- document.getElementById("mainAddAmount").value="";
- document.getElementById("mainAddNote").value="";
-
- alert("মূল অ্যাকাউন্টে টাকা যোগ হয়েছে।");
- showPage("home");
-}
-
-/* CATEGORY FORMS */
-
-function openExpenseForm(id){
-
- currentCategory=id;
-
- const c=cats.find(x=>x.id===id);
- if(!c)return;
-
- document.getElementById("formTitle").textContent=c.name+" - খরচ যোগ";
-
- let html="";
-
- if(id==="market"){
-
-  html=`
-   <label>বাজারের পণ্য নির্বাচন</label>
-   <select id="itemSelect">${marketItems.map(x=>`<option>${escapeHTML(x)}</option>`).join("")}</select>
-   <label>পরিমাণ</label>
-   <input id="itemQty" placeholder="যেমন: ২ কেজি / ১ প্যাকেট">
-  `;
-
- }else if(id==="transport"){
-
-  html=`
-   <label>যানবাহন নির্বাচন</label>
-   <select id="itemSelect">
-    <option>রিকশা</option><option>অটো</option><option>সিএনজি</option>
-    <option>বাস</option><option>ট্রেন</option><option>প্রাইভেট গাড়ি</option>
-    <option>মোটরসাইকেল</option><option>লেগুনা</option><option>অন্যান্য</option>
-   </select>
-   <label>কোথা থেকে - কোথায়</label>
-   <input id="itemQty" placeholder="যেমন: বাসন থেকে গাজীপুর">
-   <label>যাত্রীর সংখ্যা (ঐচ্ছিক)</label>
-   <input id="extraQty" type="number" min="1" placeholder="যাত্রীর সংখ্যা">
-  `;
-
- }else if(id==="medicine"){
-
-  html=`
-   <label>ওষুধের নাম</label>
-   <input id="itemSelect" placeholder="ওষুধের নাম লিখো">
-   <label>পরিমাণ / কয়টি</label>
-   <input id="itemQty" placeholder="যেমন: ১০টি / ১ পাতা">
-   <label>ফার্মেসির নাম (ঐচ্ছিক)</label>
-   <input id="extraQty" placeholder="ফার্মেসির নাম">
-  `;
-
- }else if(id==="internet"){
-
-  html=`
-   <label>ইন্টারনেটের ধরন</label>
-   <select id="itemSelect">
-    <option>Wi-Fi বিল</option><option>মোবাইল MB প্যাক</option>
-    <option>GB প্যাকেজ</option><option>মাসিক ইন্টারনেট</option>
-    <option>অন্যান্য ইন্টারনেট</option>
-   </select>
-   <label>প্যাকেজ / পরিমাণ</label>
-   <input id="itemQty" placeholder="যেমন: ১০ GB / ৩০ দিন">
-  `;
-
- }else if(id==="mobile"){
-
-  html=`
-   <label>মোবাইলের খরচের ধরন</label>
-   <select id="itemSelect">
-    <option>মোবাইল রিচার্জ</option><option>ইন্টারনেট MB</option>
-    <option>মিনিট প্যাক</option><option>SMS প্যাক</option>
-    <option>মোবাইল ব্যালেন্স</option><option>অন্যান্য</option>
-   </select>
-   <label>মোবাইল নম্বর (ঐচ্ছিক)</label>
-   <input id="itemQty" inputmode="tel" placeholder="নম্বর লিখো">
-   <label>অপারেটর</label>
-   <select id="extraQty">
-    <option>Grameenphone</option><option>Robi</option>
-    <option>Banglalink</option><option>Airtel</option><option>Teletalk</option>
-   </select>
-  `;
-
- }else if(id==="bills"){
-
-  html=`
-   <label>বিলের ধরন</label>
-   <select id="itemSelect">
-    <option>বিদ্যুৎ বিল</option><option>গ্যাস বিল</option><option>পানির বিল</option>
-   </select>
-   <label>বিলের মাস</label>
-   <input id="itemQty" placeholder="যেমন: ডিসেম্বর">
-  `;
-
- }else{
-
-  const opts={
-   family:["খাবার","বাবা-মা","পরিবারের প্রয়োজন","চিকিৎসা","অন্যান্য"],
-   online:["অনলাইন কেনাকাটা","অ্যাপ/সাবস্ক্রিপশন","অনলাইন সার্ভিস","অন্যান্য"],
-   house:["বাসা ভাড়া","মেরামত","পরিষ্কার-পরিচ্ছন্নতা","অন্যান্য"],
-   education:["বই","খাতা","কলম","ফি","কোর্স","অন্যান্য"],
-   clothes:["শার্ট","প্যান্ট","জুতা","কাপড়","অন্যান্য"],
-   food:["সকালের খাবার","দুপুরের খাবার","রাতের খাবার","নাস্তা","রেস্টুরেন্ট","অন্যান্য"],
-   other:["ব্যক্তিগত","জরুরি খরচ","উপহার","অন্যান্য"]
-  };
-
-  const arr=opts[id]||["অন্যান্য"];
-
-  html=`
-   <label>খরচের ধরন</label>
-   <select id="itemSelect">${arr.map(x=>`<option>${escapeHTML(x)}</option>`).join("")}</select>
-   <label>বিবরণ</label>
-   <input id="itemQty" placeholder="বিস্তারিত লিখো">
-  `;
- }
-
- document.getElementById("dynamicFields").innerHTML=html;
- document.getElementById("costAmount").value="";
- document.getElementById("costNote").value="";
-
- showPage("categoryForm");
-}
-
-/* SAVE EXPENSE */
-
-function saveExpense(){
-
- const amount=Number(document.getElementById("costAmount").value);
-
- if(!validAmount(amount)){
-  return alert("সঠিক খরচের পরিমাণ লিখো।");
- }
-
- if(amount>db.spendBalance){
-  return alert("খরচের ব্যালেন্সে পর্যাপ্ত টাকা নেই। আগে টাকা বরাদ্দ করো।");
- }
-
- const c=cats.find(x=>x.id===currentCategory);
- if(!c)return;
-
- const item=document.getElementById("itemSelect")?.value||c.name;
- const qty=document.getElementById("itemQty")?.value?.trim()||"";
- const extra=document.getElementById("extraQty")?.value?.trim()||"";
- const note=document.getElementById("costNote").value.trim();
-
- const details=[item,qty,extra,note].filter(Boolean).join(" • ");
-
- db.spendBalance-=amount;
-
- db.transactions.push({
-  type:"expense",
-  amount,
-  category:c.name,
-  categoryId:c.id,
-  item,
-  details,
-  note:details||c.name,
-  ...stamp()
- });
-
- persist();
-
- alert("খরচ সংরক্ষণ হয়েছে।");
-
- openLedger(currentCategory);
-}
-
-/* LEDGER */
-
-function openLedger(id){
-
- currentCategory=id;
-
- const c=cats.find(x=>x.id===id);
- if(!c)return;
-
- const list=db.transactions
-  .filter(t=>t.type==="expense"&&(t.categoryId===id||(!t.categoryId&&t.category===c.name)))
-  .reverse();
-
- const total=list.reduce((s,t)=>s+Number(t.amount),0);
-
- document.getElementById("ledgerTitle").textContent=c.icon+" "+c.name;
- document.getElementById("ledgerTotal").textContent=money(total);
-
- document.getElementById("ledgerList").innerHTML=list.length
-  ?list.map(logHTML).join("")
-  :'<div class="empty">এই ক্যাটাগরিতে এখনো কোনো খরচ নেই।</div>';
-
- showPage("ledger");
-}
-
-/* SAFE HTML */
-
-function escapeHTML(s){
- return String(s??"").replace(/[&<>"']/g,c=>({
-  "&":"&amp;",
-  "<":"&lt;",
-  ">":"&gt;",
-  '"':"&quot;",
-  "'":"&#39;"
- }[c]));
-}
-
-function logHTML(t){
-
- let sign="＋";
- let cls="green";
-
- if(t.type==="expense"){
-  sign="−";
-  cls="red";
- }
-
- const title=escapeHTML(t.category||"লেনদেন");
- const details=escapeHTML(t.details||t.note||"লেনদেন");
- const date=escapeHTML(t.date||"");
- const time=escapeHTML(t.time||"");
-
- return `
-  <div class="item">
-   <div>
-    <b>${title}</b>
-    <small>${details}</small>
-    <small>তারিখ: ${date} | সময়: ${time}</small>
-   </div>
-   <div class="money ${cls}">${sign}${money(t.amount)}</div>
-  </div>
- `;
-}
-
-/* RECENT TRANSACTIONS */
-
-function renderRecent(){
-
- const list=[...db.transactions].reverse().slice(0,5);
-
- document.getElementById("recentList").innerHTML=list.length
-  ?list.map(logHTML).join("")
-  :'<div class="empty">এখনো কোনো লেনদেন নেই।</div>';
-}
-
-/* HISTORY */
-
-function renderHistory(){
-
- const f=document.getElementById("historyFilter").value;
-
- let list=[...db.transactions].reverse();
-
- if(f!=="all"){
-  list=list.filter(t=>t.type===f);
- }
-
- document.getElementById("historyList").innerHTML=list.length
-  ?list.map(logHTML).join("")
-  :'<div class="empty">কোনো লেনদেন নেই।</div>';
-}
-
-/* ACCOUNT NAME */
-
-function saveName(){
-
- const n=document.getElementById("nameInput").value.trim();
-
- if(!n)return alert("নাম লিখো।");
-
- db.name=n;
- persist();
-
- alert("নাম পরিবর্তন হয়েছে।");
-}
-
-/* BACKUP */
-
-function backup(){
-
- try{
-
-  const exportData={
-   ...db,
-   backupVersion:2,
-   backupDate:new Date().toISOString()
-  };
-
-  const blob=new Blob(
-   [JSON.stringify(exportData,null,2)],
-   {type:"application/json"}
-  );
-
-  const url=URL.createObjectURL(blob);
-  const a=document.createElement("a");
-
-  a.href=url;
-  a.download="HisabBondhu-Backup.json";
-  document.body.appendChild(a);
-  a.click();
-  a.remove();
-
-  setTimeout(()=>URL.revokeObjectURL(url),1000);
-
- }catch(e){
-  alert("ব্যাকআপ তৈরি করা যায়নি।");
- }
-}
-
-/* RESTORE */
-
-function restore(){
-
- const f=document.getElementById("restoreFile").files[0];
-
- if(!f)return alert("আগে ব্যাকআপ ফাইল নির্বাচন করো।");
-
- const r=new FileReader();
-
- r.onload=()=>{
-
-  try{
-
-   const x=JSON.parse(r.result);
-
-   const restored=migrateDB(x);
-
-   if(!restored){
-    throw new Error("Invalid backup");
-   }
-
-   if(!confirm("বর্তমান হিসাবের বদলে ব্যাকআপের হিসাব বসবে। চালিয়ে যাবে?")){
-    return;
-   }
-
-   db=restored;
-
-   persist();
-
-   alert("ব্যাকআপ সফলভাবে ফিরিয়ে আনা হয়েছে।");
-
-   showPage("home");
-
-   document.getElementById("restoreFile").value="";
-
-  }catch(e){
-
-   alert("সঠিক HisabBondhu ব্যাকআপ ফাইল নির্বাচন করো।");
-
-  }
- };
-
- r.onerror=()=>alert("ফাইল পড়া যায়নি।");
-
- r.readAsText(f);
-}
-
+const KEY="hisabbondhu_complete_v2";
+const BANKS=["সোনালী ব্যাংক","জনতা ব্যাংক","অগ্রণী ব্যাংক","রূপালী ব্যাংক","বাংলাদেশ কৃষি ব্যাংক","বেসিক ব্যাংক","ইসলামী ব্যাংক বাংলাদেশ","আল-আরাফাহ্ ইসলামী ব্যাংক","এক্সিম ব্যাংক","শাহ্জালাল ইসলামী ব্যাংক","ব্র্যাক ব্যাংক","দ্য সিটি ব্যাংক","ইস্টার্ন ব্যাংক","ডাচ্-বাংলা ব্যাংক","প্রাইম ব্যাংক","পূবালী ব্যাংক","ইউসিবি","মিউচুয়াল ট্রাস্ট ব্যাংক","মার্কেন্টাইল ব্যাংক","এবি ব্যাংক","ব্যাংক এশিয়া","এনসিসি ব্যাংক","সাউথইস্ট ব্যাংক","ট্রাস্ট ব্যাংক","স্ট্যান্ডার্ড চার্টার্ড বাংলাদেশ","এইচএসবিসি বাংলাদেশ","অন্যান্য ব্যাংক"];
+const BILLTYPES=[["বিদ্যুৎ বিল","💡"],["গ্যাস বিল","🔥"],["পানির বিল","🚰"],["মোবাইল রিচার্জ","📱"],["ইন্টারনেট বিল","🌐"],["টিভি/কেবল বিল","📺"],["শিক্ষা ফি","🎓"],["ক্রেডিট কার্ড বিল","💳"],["ইনস্যুরেন্স","🛡️"]];
+const CATS=["বাজার","যাতায়াত","ওষুধ","ইন্টারনেট","মোবাইল","পরিবার","অনলাইন খরচ","বাসা ভাড়া","বিদ্যুৎ/গ্যাস/পানি","শিক্ষা","পোশাক","খাবার","স্বাস্থ্য","ব্যক্তিগত","অন্যান্য"];
+let db,acctFilter="all";
+const $=id=>document.getElementById(id), uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+const today=()=>new Date().toISOString().slice(0,10), monthNow=()=>today().slice(0,7);
+const money=n=>"৳ "+Number(n||0).toLocaleString("bn-BD",{maximumFractionDigits:2});
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const dateText=d=>d?new Date(d+"T00:00:00").toLocaleDateString("bn-BD"):"—";
+function blank(){return {profile:"আমার হিসাব",accounts:[{id:uid(),name:"ক্যাশ",type:"cash",balance:0,opening:0}],transactions:[],budgets:[],goals:[],bills:[]}}
+function save(){localStorage.setItem(KEY,JSON.stringify(db));renderAll()}
+function init(){try{db=JSON.parse(localStorage.getItem(KEY))}catch(e){}if(!db||!Array.isArray(db.accounts)){db=blank();save()}db.transactions||=[];db.budgets||=[];db.goals||=[];db.bills||=[];db.accounts||=[];["homeMonth","histMonth","budgetMonth","reportMonth"].forEach(id=>$(id).value=monthNow());renderAll()}
+function showPage(id){document.querySelectorAll(".page").forEach(p=>p.classList.toggle("active",p.id===id));document.querySelectorAll(".nav button[data-page]").forEach(b=>b.classList.toggle("active",b.dataset.page===id));window.scrollTo(0,0);if(id==="bills")renderBills();if(id==="billhistory")renderBillHistory();if(id==="reminders")renderReminders()}
+function openModal(title,html){$("modalTitle").textContent=title;$("modalBody").innerHTML=html;$("modalBack").classList.add("show")}
+function closeModal(){$("modalBack").classList.remove("show")}
+function accountOptions(selected=""){return db.accounts.map(a=>`<option value="${a.id}" ${a.id===selected?"selected":""}>${esc(a.name)} — ${money(a.balance)}</option>`).join("")}
+function renderAll(){renderHome();renderAccounts();renderBills();renderHistory();renderBudgets();renderReports();renderReminders();$("profile").value=db.profile}
+function sumTransactions(type,month){return db.transactions.filter(t=>t.type===type&&(!month||t.date.startsWith(month))).reduce((s,t)=>s+Number(t.amount||0),0)}
+function totalBalance(){return db.accounts.reduce((s,a)=>s+Number(a.balance||0),0)}
+function renderHome(){let m=$("homeMonth").value||monthNow();$("hello").textContent="স্বাগতম, "+db.profile;$("totalBalance").textContent=money(totalBalance());$("acctCount").textContent="▣ "+db.accounts.length+" অ্যাকাউন্ট";$("savingMeta").textContent="♧ সঞ্চয় "+money(db.accounts.filter(a=>a.type==="savings").reduce((s,a)=>s+a.balance,0));$("dueMeta").textContent="▤ পাওনা "+money(db.transactions.filter(t=>t.type==="due"&&t.dueKind==="পাওনা").reduce((s,t)=>s+t.amount,0));$("monthIncome").textContent=money(sumTransactions("income",m));$("monthExpense").textContent=money(sumTransactions("expense",m)+sumTransactions("bill",m));$("savings").textContent=money(db.accounts.filter(a=>a.type==="savings").reduce((s,a)=>s+a.balance,0));$("billTotal").textContent=money(sumTransactions("bill",m));$("homeAccounts").innerHTML=db.accounts.slice(0,4).map(accountHTML).join("")||'<div class="empty">অ্যাকাউন্ট যোগ করো।</div>';$("recent").innerHTML=db.transactions.slice().reverse().slice(0,5).map(txHTML).join("")||'<div class="empty">এখনো কোনো লেনদেন নেই।</div>'}
+function accountHTML(a){let icon={cash:"💵",bank:"🏦",wallet:"📱",card:"💳",savings:"🐷"}[a.type]||"👛";return `<div class="account" onclick="accountDetail('${a.id}')"><div class="acct-icon">${icon}</div><div class="acct-info"><b>${esc(a.name)}</b><small>${({cash:"ক্যাশ",bank:"ব্যাংক",wallet:"মোবাইল ব্যাংকিং",card:"কার্ড",savings:"সঞ্চয়"}[a.type]||"অ্যাকাউন্ট")}</small></div><div class="acct-bal">${money(a.balance)}</div></div>`}
+function renderAccounts(){let list=acctFilter==="all"?db.accounts:db.accounts.filter(a=>a.type===acctFilter);$("allAccounts").innerHTML=list.map(accountHTML).join("")||'<div class="empty">এই ধরনের অ্যাকাউন্ট নেই।</div>'}
+function filterAccounts(type,btn){acctFilter=type;document.querySelectorAll("#accountTabs button").forEach(b=>b.classList.remove("active"));btn.classList.add("active");renderAccounts()}
+function openAccount(){openModal("নতুন অ্যাকাউন্ট",`<label>অ্যাকাউন্টের ধরন</label><select id="aType" onchange="toggleBank()"><option value="cash">ক্যাশ</option><option value="bank">ব্যাংক অ্যাকাউন্ট</option><option value="wallet">মোবাইল ব্যাংকিং</option><option value="card">কার্ড</option><option value="savings">সঞ্চয়</option></select><div id="bankWrap" class="hidden"><label>ব্যাংক নির্বাচন</label><select id="bankName">${BANKS.map(b=>`<option>${b}</option>`).join("")}</select></div><div id="walletWrap" class="hidden"><label>সার্ভিস</label><select id="walletName"><option>bKash</option><option>Nagad</option><option>Rocket</option><option>Upay</option><option>অন্যান্য</option></select></div><label>অ্যাকাউন্টের নাম</label><input id="aName" placeholder="যেমন: আমার সেভিংস"><label>বর্তমান/প্রারম্ভিক ব্যালেন্স</label><input id="aBalance" type="number" min="0" placeholder="০"><button class="primary full" onclick="saveAccount()">অ্যাকাউন্ট সংরক্ষণ</button>`)}
+function toggleBank(){$("bankWrap").classList.toggle("hidden",$("aType").value!=="bank");$("walletWrap").classList.toggle("hidden",$("aType").value!=="wallet")}
+function saveAccount(){let type=$("aType").value,name=$("aName").value.trim(),balance=Number($("aBalance").value||0);if(!name&&type==="bank")name=$("bankName").value;if(!name&&type==="wallet")name=$("walletName").value;if(!name||!Number.isFinite(balance)||balance<0)return alert("সঠিক নাম ও ব্যালেন্স দাও।");db.accounts.push({id:uid(),name,type,balance,opening:balance});save();closeModal();showPage("accounts")}
+function accountDetail(id){let a=db.accounts.find(x=>x.id===id);if(!a)return;let recent=db.transactions.filter(t=>t.accountId===id||t.fromId===id||t.toId===id).slice().reverse().slice(0,8);openModal(a.name,`<div class="panel"><small>বর্তমান ব্যালেন্স</small><h2>${money(a.balance)}</h2><div class="actions"><button class="secondary" onclick="closeModal();openTxn('income','${id}')">＋ টাকা যোগ</button><button class="secondary" onclick="closeModal();openTxn('expense','${id}')">− খরচ</button><button class="danger" onclick="deleteAccount('${id}')">অ্যাকাউন্ট মুছুন</button></div></div><h3 style="margin-top:15px">সাম্প্রতিক লেনদেন</h3>${recent.map(txHTML).join("")||'<div class="empty">লেনদেন নেই।</div>'}`)}
+function deleteAccount(id){if(db.accounts.length<2)return alert("কমপক্ষে একটি অ্যাকাউন্ট রাখতে হবে।");if(db.transactions.some(t=>t.accountId===id||t.fromId===id||t.toId===id))return alert("এই অ্যাকাউন্টে লেনদেন আছে, তাই মুছতে পারবে না।");if(confirm("অ্যাকাউন্টটি মুছে ফেলবে?")){db.accounts=db.accounts.filter(a=>a.id!==id);save();closeModal()}}
+function openTxn(type,pre=""){let title={income:"আয় যোগ",expense:"খরচ যোগ",transfer:"অ্যাকাউন্ট ট্রান্সফার",due:"ধার / পাওনা"}[type];let html="";if(type==="transfer"){html=`<label>যে অ্যাকাউন্ট থেকে</label><select id="fromId">${accountOptions(pre)}</select><label>যে অ্যাকাউন্টে</label><select id="toId">${accountOptions()}</select>`}else{html=`<label>অ্যাকাউন্ট</label><select id="txAccount">${accountOptions(pre)}</select>`}
+html+=`<div class="grid2"><div><label>টাকার পরিমাণ</label><input id="txAmount" type="number" min="0.01" placeholder="৳"></div><div><label>তারিখ</label><input id="txDate" type="date" value="${today()}"></div></div>`;
+if(type==="expense")html+=`<label>ক্যাটাগরি</label><select id="txCat">${CATS.map(c=>`<option>${c}</option>`).join("")}</select>`;
+if(type==="due")html+=`<label>ধরন</label><select id="dueKind"><option>পাওনা</option><option>দেনা</option></select><label>ব্যক্তির নাম</label><input id="duePerson" placeholder="কার সঙ্গে হিসাব?">`;
+html+=`<label>বিবরণ</label><input id="txNote" placeholder="বিস্তারিত"><button class="primary full" onclick="saveTxn('${type}')">সংরক্ষণ</button>`;openModal(title,html)}
+function saveTxn(type){let amount=Number($("txAmount").value),date=$("txDate").value||today();if(!Number.isFinite(amount)||amount<=0)return alert("সঠিক টাকার পরিমাণ দাও।");let t={id:uid(),type,amount,date,note:$("txNote").value.trim()};if(type==="transfer"){let f=db.accounts.find(a=>a.id===$("fromId").value),to=db.accounts.find(a=>a.id===$("toId").value);if(!f||!to||f.id===to.id)return alert("দুটি আলাদা অ্যাকাউন্ট নির্বাচন করো।");if(f.balance<amount)return alert("উৎস অ্যাকাউন্টে পর্যাপ্ত টাকা নেই।");f.balance-=amount;to.balance+=amount;t.fromId=f.id;t.toId=to.id;t.note=t.note||`${f.name} থেকে ${to.name}`;}else{let a=db.accounts.find(x=>x.id===$("txAccount").value);if(!a)return alert("অ্যাকাউন্ট নির্বাচন করো।");if(type==="income"){a.balance+=amount;t.accountId=a.id;}if(type==="expense"){if(a.balance<amount)return alert("এই অ্যাকাউন্টে পর্যাপ্ত ব্যালেন্স নেই।");a.balance-=amount;t.accountId=a.id;t.category=$("txCat").value;}if(type==="due"){t.accountId=a.id;t.dueKind=$("dueKind").value;t.person=$("duePerson").value.trim();t.note=(t.person? t.person+" — ":"")+t.note;if(t.dueKind==="দেনা"){if(a.balance<amount)return alert("অ্যাকাউন্টে পর্যাপ্ত টাকা নেই।");a.balance-=amount;} }}
+db.transactions.push(t);save();closeModal()}
+function openBill(type){let providers={"বিদ্যুৎ বিল":["DESCO","DPDC","পল্লী বিদ্যুৎ (PBS)","NESCO","ওজোপাডিকো (WZPDCL)","BPDB"],"গ্যাস বিল":["Titas Gas","Karnaphuli Gas","Jalalabad Gas","Bakhrabad Gas","অন্যান্য"],"পানির বিল":["ঢাকা WASA","চট্টগ্রাম WASA","অন্যান্য"],"মোবাইল রিচার্জ":["Grameenphone","Robi","Banglalink","Airtel","Teletalk"],"ইন্টারনেট বিল":["ISP / Broadband","BTCL","অন্যান্য"],"টিভি/কেবল বিল":["Cable TV","Satellite TV","অন্যান্য"],"শিক্ষা ফি":["স্কুল","কলেজ","বিশ্ববিদ্যালয়","কোচিং","অন্যান্য"],"ক্রেডিট কার্ড বিল":["নিজস্ব ব্যাংক","অন্যান্য ব্যাংক"],"ইনস্যুরেন্স":["জীবন বীমা","স্বাস্থ্য বীমা","অন্যান্য"],"অন্যান্য বিল":["অন্যান্য"]};let opts=providers[type]||["অন্যান্য"];openModal(type+" — বিল রেকর্ড",`<div class="pill">ম্যানুয়াল পেমেন্ট রেকর্ড</div><label>সার্ভিস প্রদানকারী</label><select id="billProvider">${opts.map(x=>`<option>${x}</option>`).join("")}</select><label>কাস্টমার / বিল / মোবাইল নম্বর</label><input id="billCustomer" placeholder="অ্যাকাউন্ট বা কাস্টমার নম্বর"><div class="grid2"><div><label>বিলের মাস</label><input id="billMonth" type="month" value="${monthNow()}"></div><div><label>পেমেন্টের তারিখ</label><input id="billDate" type="date" value="${today()}"></div></div><label>যে অ্যাকাউন্ট থেকে পেমেন্ট দেখাবে</label><select id="billAccount">${accountOptions()}</select><label>বিলের পরিমাণ (টাকা)</label><input id="billAmount" type="number" min="0.01" placeholder="৳"><label>রেফারেন্স / ট্রানজ্যাকশন আইডি (ঐচ্ছিক)</label><input id="billRef" placeholder="নিজের রসিদ/রেফারেন্স"><label>নোট (ঐচ্ছিক)</label><textarea id="billNote" rows="2" placeholder="অতিরিক্ত তথ্য"></textarea><p class="note">সংরক্ষণ করলে নির্বাচিত অ্যাকাউন্টের ব্যালেন্স থেকে টাকা কাটা হবে এবং হিসাবের রসিদ তৈরি হবে। এটি বাস্তব বিল পরিশোধ করবে না।</p><button class="primary full" onclick="saveBill('${esc(type)}')">পেমেন্ট রেকর্ড সংরক্ষণ</button>`)}
+function saveBill(type){let amount=Number($("billAmount").value),a=db.accounts.find(x=>x.id===$("billAccount").value);if(!a||!Number.isFinite(amount)||amount<=0)return alert("সঠিক অ্যাকাউন্ট ও টাকার পরিমাণ দাও।");if(a.balance<amount)return alert("নির্বাচিত অ্যাকাউন্টে পর্যাপ্ত ব্যালেন্স নেই।");let bill={id:uid(),type,provider:$("billProvider").value,customer:$("billCustomer").value.trim(),month:$("billMonth").value||monthNow(),date:$("billDate").value||today(),accountId:a.id,accountName:a.name,amount,ref:$("billRef").value.trim(),note:$("billNote").value.trim(),status:"রেকর্ড সংরক্ষিত"};a.balance-=amount;db.bills.push(bill);db.transactions.push({id:bill.id,type:"bill",amount,date:bill.date,accountId:a.id,note:type+" — "+bill.provider+(bill.customer?" / "+bill.customer:""),billId:bill.id});save();closeModal();showReceipt(bill)}
+function showReceipt(b){openModal("বিল পেমেন্ট রসিদ",`<div class="receipt" id="receipt"><h3>হিসাববন্ধু</h3><center><span class="pill">ম্যানুয়াল রেকর্ড — বাস্তব পেমেন্ট নয়</span></center><p><span>রসিদ নম্বর</span><b>${esc(b.id)}</b></p><p><span>বিলের ধরন</span><b>${esc(b.type)}</b></p><p><span>প্রতিষ্ঠান</span><b>${esc(b.provider)}</b></p><p><span>কাস্টমার নম্বর</span><b>${esc(b.customer||"—")}</b></p><p><span>বিলের মাস</span><b>${esc(b.month)}</b></p><p><span>তারিখ</span><b>${dateText(b.date)}</b></p><p><span>অ্যাকাউন্ট</span><b>${esc(b.accountName)}</b></p><p><span>পরিমাণ</span><b>${money(b.amount)}</b></p><p><span>রেফারেন্স</span><b>${esc(b.ref||"—")}</b></p><p><span>অবস্থা</span><b>${b.status}</b></p></div><button class="primary full" onclick="window.print()">রসিদ প্রিন্ট / PDF</button><button class="secondary full" onclick="closeModal()">বন্ধ করো</button>`)}
+function renderBills(){$("billTypes").innerHTML=BILLTYPES.map(([n,i])=>`<button class="bill-tile" onclick="openBill('${n}')"><i>${i}</i><b>${n}</b></button>`).join("");$("recentBills").innerHTML=db.bills.slice().reverse().slice(0,5).map(billHTML).join("")||'<div class="empty">এখনো কোনো বিল রেকর্ড নেই।</div>'}
+function billHTML(b){return `<div class="row"><div class="rowmain"><b>${esc(b.type)} — ${esc(b.provider)}</b><small>${esc(b.customer||"নম্বর দেওয়া হয়নি")} · ${dateText(b.date)} · ${esc(b.status)}</small></div><div class="amount red">${money(b.amount)}</div><button class="secondary small" onclick="viewBill('${b.id}')">রসিদ</button></div>`}
+function viewBill(id){let b=db.bills.find(x=>x.id===id);if(b)showReceipt(b)}
+function renderBillHistory(){if(!$("billHistoryList"))return;let f=$("billFilter").value,list=db.bills.slice().reverse().filter(b=>f==="all"||b.type===f);$("billHistoryList").innerHTML=list.map(billHTML).join("")||'<div class="empty">কোনো বিল রেকর্ড নেই।</div>'}
+function txHTML(t){let label={income:"আয়",expense:"খরচ",transfer:"ট্রান্সফার",bill:"বিল পেমেন্ট",due:"ধার/পাওনা"}[t.type]||t.type;let sign=t.type==="income"?"+":t.type==="transfer"?"⇄":"−";let cls=t.type==="income"?"green":"red";return `<div class="row"><div class="rowmain"><b>${esc(label)}${t.category?" · "+esc(t.category):""}</b><small>${esc(t.note||"লেনদেন")} · ${dateText(t.date)}</small></div><div class="amount ${cls}">${sign} ${money(t.amount)}</div></div>`}
+function renderHistory(){if(!$("historyList"))return;let f=$("histType").value,m=$("histMonth").value,q=$("histSearch").value.toLowerCase();let list=db.transactions.slice().reverse().filter(t=>(f==="all"||t.type===f)&&(!m||t.date.startsWith(m))&&(!q||(t.note||"").toLowerCase().includes(q)||(t.category||"").toLowerCase().includes(q)));$("historyList").innerHTML=list.map(txHTML).join("")||'<div class="empty">কোনো লেনদেন পাওয়া যায়নি।</div>'}
+function openBudget(){openModal("মাসিক বাজেট",`<label>ক্যাটাগরি</label><select id="budCat">${CATS.map(c=>`<option>${c}</option>`).join("")}</select><label>মাস</label><input id="budMonth" type="month" value="${monthNow()}"><label>বাজেট (টাকা)</label><input id="budAmount" type="number" min="1"><button class="primary full" onclick="saveBudget()">বাজেট সংরক্ষণ</button>`)}
+function saveBudget(){let amount=Number($("budAmount").value);if(amount<=0)return alert("বাজেটের পরিমাণ দাও।");db.budgets.push({id:uid(),category:$("budCat").value,month:$("budMonth").value,amount});save();closeModal()}
+function renderBudgets(){if(!$("budgetList"))return;let m=$("budgetMonth").value||monthNow();$("budgetList").innerHTML=db.budgets.filter(b=>b.month===m).map(b=>{let spent=db.transactions.filter(t=>(t.type==="expense"||t.type==="bill")&&t.date.startsWith(m)&&(t.category===b.category||t.note.startsWith(b.category))).reduce((s,t)=>s+t.amount,0);let pct=Math.min(100,spent/b.amount*100);return `<div class="panel"><div class="between"><b>${esc(b.category)}</b><button class="danger small" onclick="deleteBudget('${b.id}')">মুছুন</button></div><div class="between" style="margin-top:8px"><span>${money(spent)} / ${money(b.amount)}</span><b>${Math.round(pct)}%</b></div><div class="progress"><span style="width:${pct}%"></span></div></div>`}).join("")||'<div class="empty">এই মাসে কোনো বাজেট নেই।</div>'}
+function deleteBudget(id){if(confirm("বাজেট মুছবে?")){db.budgets=db.budgets.filter(x=>x.id!==id);save()}}
+function openGoal(){openModal("সঞ্চয়ের লক্ষ্য",`<label>লক্ষ্যের নাম</label><input id="goalName" placeholder="যেমন: জরুরি সঞ্চয়"><label>লক্ষ্য টাকা</label><input id="goalTarget" type="number" min="1"><label>এখন পর্যন্ত সঞ্চয়</label><input id="goalSaved" type="number" min="0" value="0"><button class="primary full" onclick="saveGoal()">লক্ষ্য সংরক্ষণ</button>`)}
+function saveGoal(){let name=$("goalName").value.trim(),target=Number($("goalTarget").value),saved=Number($("goalSaved").value||0);if(!name||target<=0||saved<0)return alert("সঠিক তথ্য দাও।");db.goals.push({id:uid(),name,target,saved});save();closeModal()}
+function renderGoals(){if(!$("goalList"))return;$("goalList").innerHTML=db.goals.map(g=>`<div class="panel"><div class="between"><b>${esc(g.name)}</b><button class="secondary small" onclick="addGoalMoney('${g.id}')">＋ জমা</button></div><div class="between" style="margin-top:8px"><span>${money(g.saved)} / ${money(g.target)}</span><b>${Math.min(100,Math.round(g.saved/g.target*100))}%</b></div><div class="progress"><span style="width:${Math.min(100,g.saved/g.target*100)}%"></span></div></div>`).join("")||'<div class="empty">এখনো কোনো সঞ্চয় লক্ষ্য নেই।</div>'}
+function addGoalMoney(id){let g=db.goals.find(x=>x.id===id);if(!g)return;let v=prompt("কত টাকা সঞ্চয় যোগ করবে?");let n=Number(v);if(!Number.isFinite(n)||n<=0)return;g.saved+=n;save()}
+function renderReports(){if(!$("reportMonth"))return;let m=$("reportMonth").value||monthNow();$("rIncome").textContent=money(sumTransactions("income",m));$("rExpense").textContent=money(sumTransactions("expense",m)+sumTransactions("bill",m));let grouped={};db.transactions.filter(t=>(t.type==="expense"||t.type==="bill")&&t.date.startsWith(m)).forEach(t=>{let c=t.category||t.note.split(" — ")[0]||"অন্যান্য";grouped[c]=(grouped[c]||0)+t.amount});$("categoryReport").innerHTML=Object.entries(grouped).sort((a,b)=>b[1]-a[1]).map(([c,n])=>`<div class="row"><div class="rowmain"><b>${esc(c)}</b></div><div class="amount red">${money(n)}</div></div>`).join("")||'<div class="empty">এই মাসে খরচ নেই।</div>'}
+function renderReminders(){let items=db.bills.filter(b=>b.date>=today()).map(b=>`<div class="row"><div class="rowmain"><b>${esc(b.type)} · ${esc(b.provider)}</b><small>${dateText(b.date)} · ${esc(b.customer)}</small></div><b>${money(b.amount)}</b></div>`);$("reminderList").innerHTML=items.join("")||'<div class="empty">আসন্ন কোনো বিল রেকর্ড নেই। বিল যোগ করলে এখানে দেখতে পাবে।</div>'}
+function renderAll(){renderHome();renderAccounts();renderBills();renderHistory();renderBudgets();renderGoals();renderReports();renderReminders();$("profile").value=db.profile}
+function saveProfile(){let n=$("profile").value.trim();if(!n)return alert("নাম লিখো।");db.profile=n;save();alert("নাম সংরক্ষণ হয়েছে।")}
+function downloadFile(name,content,type){let blob=new Blob([content],{type}),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)}
+function backup(){downloadFile("HisabBondhu-Backup.json",JSON.stringify(db,null,2),"application/json")}
+function restore(){let f=$("restoreFile").files[0];if(!f)return alert("ব্যাকআপ ফাইল নির্বাচন করো।");let r=new FileReader();r.onload=()=>{try{let x=JSON.parse(r.result);if(!Array.isArray(x.accounts)||!Array.isArray(x.transactions))throw 0;if(!confirm("বর্তমান ডেটার বদলে ব্যাকআপ বসবে। চালিয়ে যাবে?"))return;db={...blank(),...x};save();alert("ব্যাকআপ ফিরিয়ে আনা হয়েছে।")}catch(e){alert("সঠিক ব্যাকআপ ফাইল নয়।")}};r.readAsText(f)}
+function clearData(){if(!confirm("সব ডেটা স্থায়ীভাবে মুছে ফেলবে? আগে ব্যাকআপ রাখো।"))return;db=blank();save();showPage("home")}
+function csvEscape(s){return '"'+String(s??"").replace(/"/g,'""')+'"'}
+function exportCSV(){let rows=[["ধরন","তারিখ","পরিমাণ","বিবরণ"],...db.transactions.map(t=>[t.type,t.date,t.amount,t.note])];downloadFile("HisabBondhu-Transactions.csv","\ufeff"+rows.map(r=>r.map(csvEscape).join(",")).join("\n"),"text/csv;charset=utf-8")}
+function exportBills(){let rows=[["ধরন","প্রতিষ্ঠান","কাস্টমার","বিলের মাস","তারিখ","অ্যাকাউন্ট","পরিমাণ","রেফারেন্স","অবস্থা"],...db.bills.map(b=>[b.type,b.provider,b.customer,b.month,b.date,b.accountName,b.amount,b.ref,b.status])];downloadFile("HisabBondhu-Bills.csv","\ufeff"+rows.map(r=>r.map(csvEscape).join(",")).join("\n"),"text/csv;charset=utf-8")}
 init();
-
 </script>
 </body>
-    </html>
+</html>
